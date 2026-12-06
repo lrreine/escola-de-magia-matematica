@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escola de Magia da Matemática do Enzo ⚡</title>
+<style>
+  :root{
+    --bg:#f4ead5; --card:#fffdf7; --ink:#2b2118; --muted:#6b5d4d;
+    --blue:#3b6fb5; --purple:#7b2d3b; --pink:#ec4899; --green:#10b981; --orange:#f59e0b; --red:#ef4444; --teal:#14b8a6;
+    --shadow:0 6px 20px rgba(40,50,120,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+  header h1{font-size:20px;margin:0;cursor:pointer;white-space:nowrap}
+  .hud{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px;font-weight:700;font-size:15px}
+  .iconbtn{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:999px;padding:4px 10px;font-size:16px;cursor:pointer}
+  main{max-width:900px;margin:0 auto;padding:22px 16px 80px}
+  h2{margin:.2em 0 .4em}
+  h1,h2,h3,.mission b{font-family:Georgia,"Times New Roman",serif}
+  body{background-image:radial-gradient(circle at 15% 10%,rgba(212,160,23,.12),transparent 40%),radial-gradient(circle at 85% 80%,rgba(127,9,9,.08),transparent 45%);background-attachment:fixed}
+  .card{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .hello{display:flex;gap:18px;align-items:center}
+  .mascot{font-size:64px;animation:bob 2.5s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+  .bubble{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);position:relative;flex:1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .mission{border:0;text-align:left;cursor:pointer;border-radius:20px;padding:18px;color:#fff;box-shadow:var(--shadow);transition:transform .15s;font-family:inherit;position:relative;min-height:140px}
+  .mission:hover{transform:translateY(-4px) scale(1.02)}
+  .mission .emo{font-size:40px}
+  .mission b{display:block;font-size:20px}
+  .mission span{font-size:15px;opacity:.95}
+  .mission .done{position:absolute;top:10px;right:12px;font-size:26px}
+  .bar{height:14px;background:#e4e8fb;border-radius:999px;overflow:hidden}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--teal));border-radius:999px;transition:width .5s}
+  .btn{border:0;border-radius:14px;padding:12px 22px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--blue);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .1s}
+  .btn:active{transform:translateY(3px);box-shadow:none}
+  .btn.ghost{background:#e8ecff;color:var(--ink)}
+  .btn.green{background:var(--green)} .btn.pink{background:var(--pink)} .btn.orange{background:var(--orange)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+  .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .dot{width:12px;height:12px;border-radius:50%;background:#d6dbf5}
+  .dot.on{background:var(--purple)} .dot.ok{background:var(--green)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}
+    header{position:static;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}
+    header h1{font-size:17px;white-space:normal;text-align:center}
+    .hud{margin-left:0;justify-content:center;gap:6px;font-size:13px}}
+  .box{border-radius:16px;padding:14px 16px}
+  .b-blue{background:#e0ecff} .b-pink{background:#fde4f1} .b-yellow{background:#fff4cc} .b-green{background:#d9f7ea} .b-purple{background:#ede5ff}
+  .tip{background:#fff4cc;border-left:6px solid var(--orange);padding:12px 16px;border-radius:12px;margin:12px 0}
+  .tip::before{content:"💡 Dica de ouro: ";font-weight:800}
+  .big{font-size:26px;font-weight:800}
+  .center{text-align:center}
+  table.t{border-collapse:collapse;margin:10px auto;font-size:17px}
+  table.t td,table.t th{border:2px solid #c9d0f0;padding:6px 14px;text-align:center}
+  table.t th{background:#ede5ff}
+  /* perguntas */
+  .qcard .tag{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:8px}
+  .qtext{font-size:20px;font-weight:600;margin-bottom:12px}
+  .opt{display:block;width:100%;text-align:left;border:3px solid #d6dbf5;background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0;font-size:18px;cursor:pointer;font-family:inherit;transition:all .15s}
+  .opt:hover:not(:disabled){border-color:var(--blue);background:#f0f5ff}
+  .opt b{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#e8ecff;margin-right:10px}
+  .opt.right{border-color:var(--green);background:#d9f7ea}
+  .opt.wrong{border-color:var(--red);background:#ffe3e3;animation:shake .35s}
+  .opt:disabled{cursor:default;color:inherit}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .numrow input{font-size:22px;padding:10px 14px;border-radius:12px;border:3px solid #d6dbf5;width:200px;font-family:inherit}
+  .numrow input:focus{outline:none;border-color:var(--blue)}
+  .numrow input.right{border-color:var(--green);background:#d9f7ea}
+  .numrow input.wrong{border-color:var(--red);background:#ffe3e3;animation:shake .35s}
+  .unit{font-size:22px;font-weight:800;color:var(--purple)}
+  .feedback{margin-top:12px}
+  .fb{border-radius:14px;padding:12px 16px;margin-top:8px;animation:pop .3s}
+  .fb.ok{background:#d9f7ea;border:2px solid var(--green)}
+  .fb.no{background:#ffe3e3;border:2px solid var(--red)}
+  .fb.hint{background:#fff4cc;border:2px solid var(--orange)}
+  .fb.exp{background:#eef2ff;border:2px solid #c7d2fe}
+  .steps{margin:8px 0;padding-left:26px}
+  .steps li{margin:10px 0;animation:pop .3s}
+  .steps li.last{font-weight:700;background:#d9f7ea;border-radius:10px;padding:6px 10px}
+  .conta{font-family:Consolas,"Courier New",monospace;font-size:22px;font-weight:700;background:#fff;border:2px solid #d6dbf5;border-radius:10px;padding:10px 18px;display:inline-block;margin:6px 0;line-height:1.3}
+  @keyframes pop{from{transform:scale(.9);opacity:0}}
+  /* escadinha */
+  .ladder .lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+  .ladder input,.ladder select{font-size:20px;padding:8px 10px;border-radius:10px;border:3px solid #d6dbf5;font-family:inherit}
+  .ladder input{width:140px}
+  .stairs{display:flex;justify-content:center;gap:4px;align-items:flex-start;margin:10px 0 6px;overflow-x:auto;padding-bottom:6px}
+  .stair{min-width:62px;padding:10px 6px;text-align:center;border-radius:10px;background:#e8ecff;font-weight:800;cursor:pointer;border:3px solid transparent;transition:all .2s;font-size:18px}
+  .stair small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .stair.path{background:#fff4cc}
+  .stair.from{background:var(--blue);color:#fff}
+  .stair.to{background:var(--green);color:#fff}
+  .stair.from small,.stair.to small{color:#fff}
+  .stair.ref{border-color:var(--purple)}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:19px;margin-top:8px}
+  .chain .val{background:#fff;border:2px solid #d6dbf5;border-radius:10px;padding:4px 10px;font-weight:700}
+  .chain .op{background:var(--orange);color:#fff;border-radius:999px;padding:2px 10px;font-size:15px;font-weight:800}
+  .chain .val.final{background:var(--green);color:#fff;border-color:var(--green)}
+  /* cubos */
+  .cubewrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .cubewrap svg{background:#f7f9ff;border-radius:16px;max-width:100%}
+  .sl{margin:8px 0}
+  .sl label{font-weight:700;display:block}
+  .sl input{width:220px}
+  .formula{font-size:24px;font-weight:800;text-align:center;margin-top:10px}
+  /* planetas */
+  .planets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+  .planets button{font-size:18px;border-radius:12px;border:3px solid #d6dbf5;background:#fff;padding:8px 14px;cursor:pointer;font-family:inherit}
+  .planets button.on{border-color:var(--purple);background:#ede5ff}
+  .meter{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:8px 0}
+  .meter .bar>div{transition:width .6s}
+  /* desafio */
+  .timer{font-size:40px;font-weight:900;color:var(--pink)}
+  .score{font-size:40px;font-weight:900;color:var(--green)}
+  .badge{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);margin:6px;min-width:100px;font-size:14px;font-weight:700}
+  .badge .e{font-size:34px}
+  .badge.locked{filter:grayscale(1);opacity:.35}
+  .exlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-bottom:16px}
+  .exbtn{border:3px solid #d6dbf5;background:#fff;border-radius:14px;padding:10px 0;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit}
+  .exbtn.cur{border-color:var(--purple)}
+  .exbtn.ok{background:#d9f7ea;border-color:var(--green)}
+  .exbtn.bad{background:#fff4cc;border-color:var(--orange)}
+  .confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall 1.6s linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+  .xpfloat{position:fixed;z-index:99;font-weight:900;color:var(--green);font-size:28px;pointer-events:none;animation:up 1.2s ease-out forwards}
+  @keyframes up{to{transform:translateY(-80px);opacity:0}}
+  .cola h3{margin:.6em 0 .3em}
+  .cola li{margin:4px 0}
+  .stepcount{color:var(--muted);font-weight:700;font-size:15px}
+  @media print{header,.noprint{display:none!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header>
+  <h1 onclick="go('home')">⚡ Escola de Magia da Matemática</h1>
+  <div class="hud">
+    <span class="pill" id="hudXP">⭐ 0 XP</span>
+    <span class="pill" id="hudLvl">Nível 1</span>
+    <button class="iconbtn" id="voiceBtn" title="Ligar ou desligar a voz do professor">🗣️ Voz: ligada</button>
+    <button class="iconbtn" id="soundBtn" title="Som">🔊</button>
+    <button class="iconbtn" onclick="go('home')" title="Início">🏠</button>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+/* =========================================================
+   ESTADO (salvo no computador, no navegador)
+   ========================================================= */
+const KEY='enzo-matematica-v2';
+function resetAll(){
+  if(!confirm('Apagar todos os pontos, medalhas e aulas feitas e começar do zero?')) return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  location.reload();
+}
+let state={xp:0,done:{},record:0,ex:{},sim:null,sound:true,voice:true};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} hud()}
+const HOUSES={
+  grif:{n:'Grifinória',e:'🦁',c:'linear-gradient(135deg,#7f0909,#d4a017)'},
+  sons:{n:'Sonserina',e:'🐍',c:'linear-gradient(135deg,#1a472a,#7d8a86)'},
+  corv:{n:'Corvinal',e:'🦅',c:'linear-gradient(135deg,#0e1a40,#3b6fb5)'},
+  lufa:{n:'Lufa-Lufa',e:'🦡',c:'linear-gradient(135deg,#372e29,#d9a400)'}};
+function houseName(){return state.house?HOUSES[state.house].n:'sua casa'}
+function setHouse(k){state.house=k;save();go('home')}
+function level(){return Math.min(7,1+Math.floor(state.xp/150))}
+function hud(){
+  const H=HOUSES[state.house];
+  document.querySelector('header').style.background=H?H.c:'';
+  document.getElementById('hudXP').textContent=(H?H.e:'⭐')+' '+state.xp+' pontos'+(H?' para a '+H.n:'');
+  document.getElementById('hudLvl').textContent=level()+'º ano';
+  document.getElementById('soundBtn').textContent=state.sound?'🔊':'🔇';
+  document.getElementById('voiceBtn').textContent=state.voice?'🗣️ Voz: ligada':'🤐 Voz: desligada';
+}
+document.getElementById('soundBtn').onclick=()=>{state.sound=!state.sound;save()};
+document.getElementById('voiceBtn').onclick=()=>{state.voice=!state.voice;if(!state.voice)stopSpeak();save()};
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const app=document.getElementById('app');
+function clean(n){return Number(Number(n).toPrecision(12))}
+function fmt(n){
+  n=clean(n);
+  return n.toLocaleString('pt-BR',{maximumFractionDigits:6}).replace(/\./g,' ');
+}
+function parseNum(s){
+  s=String(s).trim().replace(/[\s ]/g,'').replace(/[a-zA-Zµ³²]+\.?$/,'');
+  if(!s) return NaN;
+  if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s) && !/^0\./.test(s)) s=s.replace(/\./g,'');
+  return Number(s);
+}
+function eq(a,b){return Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+let actx=null;
+function beep(ok){
+  if(!state.sound) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[523,659,784]:[220,180];
+    notes.forEach((f,i)=>{
+      const o=actx.createOscillator(),g=actx.createGain();
+      o.type=ok?'triangle':'sawtooth';o.frequency.value=f;
+      g.gain.setValueAtTime(.12,actx.currentTime+i*.1);
+      g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+i*.1+.18);
+      o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+i*.1);o.stop(actx.currentTime+i*.1+.2);
+    });
+  }catch(e){}
+}
+function confetti(n=40){
+  const cols=['#3b82f6','#8b5cf6','#ec4899','#10b981','#f59e0b','#14b8a6'];
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';d.style.background=pick(cols);
+    d.style.animationDelay=Math.random()*.4+'s';d.style.animationDuration=(1.2+Math.random()*.8)+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),2600);
+  }
+}
+function addXP(n,el){
+  state.xp+=n;save();
+  if(el){
+    const r=el.getBoundingClientRect(),f=document.createElement('div');
+    f.className='xpfloat';f.textContent='+'+n+' pontos';
+    f.style.left=(r.left+r.width/2-40)+'px';f.style.top=(r.top-10)+'px';
+    document.body.appendChild(f);setTimeout(()=>f.remove(),1300);
+  }
+}
+function plain(html){
+  const d=document.createElement('div');
+  d.innerHTML=String(html).replace(/<br\s*\/?>|<\/(p|li|h2|h3|div)>/g,'\n').replace(/<\/t[dh]>\s*<t[dh]>/g,': ').replace(/<\/tr>/g,'\n');
+  return d.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+}
+/* ---------- VOZ (leitura em voz alta, usa a voz do próprio computador) ---------- */
+const UNITS={kg:'quilogramas',hg:'hectogramas',dag:'decagramas',dg:'decigramas',cg:'centigramas',mg:'miligramas',
+  km:'quilômetros',hm:'hectômetros',dam:'decâmetros',dm:'decímetros',cm:'centímetros',mm:'milímetros',mL:'mililitros'};
+function speakable(t){
+  t=t.replace(/[➜→]/g,' para ').replace(/\p{Extended_Pictographic}|️|‍/gu,' ')
+   .replace(/(\d)[\s ](?=\d{3}(\D|$))/g,'$1')
+   .replace(/\bkm³/g,'quilômetros cúbicos').replace(/\bdm³/g,'decímetros cúbicos').replace(/\bcm³/g,'centímetros cúbicos').replace(/\bm³/g,'metros cúbicos')
+   .replace(/(\w)³/g,'$1 ao cubo').replace(/(\w)²/g,'$1 ao quadrado').replace(/(\w)⁴/g,'$1 elevado a 4').replace(/(\w)⁵/g,'$1 elevado a 5')
+   .replace(/\b(kg|hg|dag|dg|cg|mg|km|hm|dam|dm|cm|mm|mL)\b/g,m=>UNITS[m])
+   .replace(/(\d)\s?g\b/g,'$1 gramas').replace(/(\d)\s?t\b/g,'$1 toneladas').replace(/(\d)\s?m\b/g,'$1 metros').replace(/(\d)\s?L\b/g,'$1 litros')
+   .replace(/\((g|t|m|L)\)/g,' ')
+   .replace(/\bg\b/g,'gramas').replace(/\bt\b/g,'toneladas').replace(/\bm\b/g,'metros').replace(/\bL\b/g,'litros')
+   .replace(/(^|[^\d,.])1 (quilograma|grama|miligrama|tonelada|metro|centímetro|milímetro|quilômetro|decímetro|hectômetro|hectograma|decagrama|litro|mililitro)s/g,'$1 1 $2')
+   .replace(/\b1 (metro|centímetro|decímetro|quilômetro) cúbicos/g,'1 $1 cúbico')
+   .replace(/×/g,' vezes ').replace(/÷/g,' dividido por ').replace(/=/g,' igual a ').replace(/\+/g,' mais ').replace(/≈/g,' cerca de ')
+   .replace(/[•|]/g,', ').replace(/[“”"]/g,'').replace(/[ \t]+/g,' ');
+  return t;
+}
+let voicePT=null;
+function loadVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang));
+  voicePT=vs.find(v=>/pt[-_]BR/i.test(v.lang)&&v.localService)||vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs[0]||null;
+}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function speak(text){
+  if(!('speechSynthesis' in window)) return false;
+  stopSpeak();
+  speakable(text).split(/(?<=[.!?:;])\s+|\n+/).map(s=>s.trim()).filter(s=>/[\p{L}\d]/u.test(s)).forEach(s=>{
+    const u=new SpeechSynthesisUtterance(s);u.lang='pt-BR';if(voicePT)u.voice=voicePT;u.rate=.95;u.pitch=1.05;
+    speechSynthesis.speak(u);
+  });
+  return true;
+}
+function autoSpeak(text){if(state.voice) speak(text)}
+function speakButtons(label,getText){
+  const w=document.createElement('span');
+  w.innerHTML=`<button class="btn orange" style="font-size:16px">🔊 ${label}</button> <button class="btn ghost" style="font-size:16px">⏹ Parar</button> `;
+  w.children[0].onclick=()=>{if(!speak(getText()))alert('Este navegador não tem voz. Abra a página no Chrome ou no Edge.')};
+  w.children[1].onclick=stopSpeak;
+  return w;
+}
+function questionSpeech(q){
+  let t=plain(q.q);
+  if(q.type==='mc') t+='\n'+q.options.map((o,i)=>'Alternativa '+'ABCD'[i]+': '+plain(o)+'.').join('\n');
+  return t;
+}
+
+/* ---------- CONTA PASSO A PASSO ---------- */
+const NUMS='(?:\\d{1,3}(?:\\s\\d{3})+|\\d+)(?:,\\d+)?';
+function vizFor(line){
+  const t=plain(line).replace(/^[^:\d]*:\s*/,'');
+  let m=t.match(new RegExp('^('+NUMS+')\\s*([a-zA-Z³]+)?\\s*([×÷])\\s*(10|100|1\\s?000)\\s*='));
+  if(m){
+    const a=parseNum(m[1]),n=Math.round(Math.log10(parseNum(m[4]))),mul=m[3]==='×';
+    let h=`<span class="val">${fmt(a)}</span>`,cur=a;
+    for(let k=1;k<=n;k++){cur=mul?cur*10:cur/10;h+=`<span class="op">${k} casa${k>1?'s':''}</span><span class="val ${k===n?'final':''}">${fmt(cur)}</span>`}
+    return `<div class="stepcount" style="margin-top:4px">${mul?'Multiplicar':'Dividir'} por ${fmt(10**n)}: a vírgula anda ${n} casa${n>1?'s':''} para a ${mul?'direita ➡️':'esquerda ⬅️'} (uma casa para cada zero)</div><div class="chain" style="justify-content:flex-start;margin-top:4px">${h}</div>`;
+  }
+  const parts=t.split('=');
+  if(t.includes('+')&&parts.length===2&&!/[×÷]/.test(parts[0])){
+    const ps=parts[0].split('+'),nums=ps.map(p=>(p.match(new RegExp(NUMS))||[])[0]).filter(Boolean).map(parseNum);
+    if(nums.length>=2&&nums.length===ps.length){
+      const tot=clean(nums.reduce((a,b)=>a+b,0)),all=nums.concat(tot);
+      const dec=Math.max(...all.map(n=>(String(clean(n)).split('.')[1]||'').length));
+      const f=n=>clean(n).toFixed(dec).replace('.',','),w=Math.max(...all.map(n=>f(n).length));
+      return `<div class="stepcount" style="margin-top:4px">Conta armada${dec?' (vírgula embaixo de vírgula!)':''}:</div><pre class="conta">${nums.map((n,i)=>(i?'+ ':'  ')+f(n).padStart(w)).join('\n')}\n${'─'.repeat(w+2)}\n  ${f(tot).padStart(w)}</pre>`;
+    }
+  }
+  m=t.match(new RegExp('^('+NUMS+')\\s*[a-zA-Z³]*\\s*÷\\s*('+NUMS+')\\s*=\\s*('+NUMS+')'));
+  if(m){const A=parseNum(m[1]),B=parseNum(m[2]),C=parseNum(m[3]);
+    if(B!==1&&eq(B*C,A)) return `<div class="stepcount" style="margin-top:4px">Confira com a multiplicação: ${fmt(B)} × ${fmt(C)} = ${fmt(A)} ✔</div>`}
+  return '';
+}
+function stepLines(q){return [...(q.rule?['<b>Regra:</b> '+q.rule]:[]),...String(q.explain||'').split('<br>')]}
+function stepper(box,lines,{title='🧮 A conta, passo a passo',all=false,hideLast=false}={}){
+  const steps=lines.filter(l=>plain(l)),use=hideLast?steps.slice(0,-1):steps;
+  if(!use.length) return false;
+  const w=document.createElement('div');w.className='fb exp';
+  w.innerHTML=`<b>${title}</b><ol class="steps"></ol><div class="sbtn"></div>`;
+  const ol=w.querySelector('ol'),sb=w.querySelector('.sbtn');let i=0;
+  const nb=document.createElement('button');nb.className='btn orange';nb.style.fontSize='16px';
+  function reveal(say){
+    const li=document.createElement('li');
+    li.innerHTML=use[i]+vizFor(use[i]);
+    if(i===use.length-1&&!hideLast&&use.length>1) li.className='last';
+    ol.appendChild(li);
+    if(say){autoSpeak(plain(use[i]));li.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    i++;
+    if(i>=use.length){nb.remove();if(hideLast){const p=document.createElement('div');p.innerHTML='<b>✍️ Agora termine você a última conta e responda lá em cima!</b>';sb.appendChild(p)}}
+    else nb.textContent=`▶ Próximo passo (${i+1} de ${use.length})`;
+  }
+  nb.onclick=()=>reveal(true);sb.appendChild(nb);
+  reveal(false);
+  if(all) while(i<use.length) reveal(false);
+  box.appendChild(w);
+  return true;
+}
+
+function askDoubt(text){
+  const done=ok=>{
+    const m=document.createElement('div');
+    m.style.cssText='position:fixed;inset:0;background:rgba(20,25,60,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML=`<div class="card" style="max-width:560px;width:100%;margin:0">
+      <h2>🙋 ${ok?'Pergunta copiada!':'Copie a pergunta abaixo'}</h2>
+      ${matchMedia('(pointer:coarse)').matches
+        ?`<ol><li>${ok?'A pergunta já foi copiada.':'Segure o dedo no texto abaixo e toque em <b>Copiar</b>.'}</li><li>Mostre para um adulto ou cole no <b>chat do Claude</b> (segure o dedo na caixa de mensagem e toque em <b>Colar</b>).</li><li>Escreva sua dúvida no final e envie.</li></ol>`
+        :`<ol><li>Vá para o <b>chat do Claude</b> (a janela ao lado).</li><li>${ok?'Cole com <b>Ctrl + V</b>.':'Selecione o texto, copie com <b>Ctrl + C</b> e cole lá com <b>Ctrl + V</b>.'}</li><li>Escreva sua dúvida no final e aperte <b>Enter</b>.</li></ol>`}
+      <textarea readonly style="width:100%;height:150px;font-family:inherit;font-size:15px;border-radius:12px;border:2px solid #d6dbf5;padding:10px"></textarea>
+      <p class="center" style="margin-bottom:0"><button class="btn green">Entendi 👍</button></p></div>`;
+    const ta=m.querySelector('textarea');ta.value=text;
+    m.querySelector('button').onclick=()=>m.remove();
+    m.onclick=e=>{if(e.target===m)m.remove()};
+    document.body.appendChild(m);if(!ok){ta.focus();ta.select()}
+  };
+  const fallback=()=>{
+    let ok=false;
+    try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+    done(ok);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>done(true),fallback);
+  else fallback();
+}
+const PRAISE=['Mandou bem, Enzo! 🎉','Brilhante! Nem a Hermione faria melhor! 📚','Feitiço perfeito! 🪄','Você pegou o pomo de ouro! 🥇','Excelente, jovem bruxo! ⚡','Pontos para a sua casa! 🏆','Acertou em cheio! 🎯'];
+const ENCOURAGE=['Quase! Olha a dica 👇','Não desiste! Tenta de novo 💪','Errar faz parte de aprender! Veja a dica 👇'];
+
+/* =========================================================
+   COMPONENTE: PERGUNTA
+   q = {q, type:'mc'|'num', options, answer, unit, hint, explain, tag}
+   ========================================================= */
+function renderQuestion(box,q,{practice=true,onDone}={}){
+  let tries=0,finished=false;
+  box.innerHTML=`<div class="qcard">${q.tag?`<span class="tag">${q.tag}</span>`:''}
+    <div class="qtext">${q.q}</div><div class="qarea"></div><div class="feedback"></div>
+    ${practice?'<button class="btn ghost doubt" style="margin-top:14px;font-size:16px">🙋 Tenho uma dúvida</button>':''}</div>`;
+  if(practice) box.querySelector('.doubt').onclick=()=>{
+    let t='Oi! Sou o Enzo e estou estudando para a recuperação de matemática. Tenho uma dúvida nesta questão:\n\n'+plain(q.q);
+    if(q.type==='mc') t+='\n\nAlternativas:\n'+q.options.map((o,i)=>'ABCD'[i]+') '+plain(o)).join('\n');
+    else if(q.unit) t+='\n(A resposta é em '+q.unit+')';
+    askDoubt(t+'\n\nMe explique passo a passo, de um jeito fácil, sem dar a resposta de cara.\n\nMinha dúvida é: ');
+  };
+  box.querySelector('.qcard').appendChild(document.createTextNode(' '));
+  box.querySelector('.qcard').appendChild(speakButtons('Ouvir a pergunta',()=>questionSpeech(q)));
+  const area=box.querySelector('.qarea'),fb=box.querySelector('.feedback');
+  const answerText=()=>q.type==='mc'?`<b>${'ABCD'[q.answer]})</b> ${q.options[q.answer]}`:`<b>${fmt(q.answer)} ${q.unit||''}</b>`;
+  function finish(ok,el){
+    finished=true;
+    area.querySelectorAll('button,input').forEach(e=>e.disabled=true);
+    if(practice){
+      fb.innerHTML=(ok?`<div class="fb ok"><b>${pick(PRAISE)}</b></div>`:
+        `<div class="fb no">A resposta certa é ${answerText()}. Veja como se faz, um passo de cada vez 👇</div>`);
+      if(q.explain) stepper(fb,stepLines(q),{all:ok,title:ok?'🧮 A conta completa, para conferir':'🧮 Como se faz, passo a passo'});
+    }else{
+      fb.innerHTML=ok?`<div class="fb ok">✅ Certo!</div>`:`<div class="fb no">❌ Resposta certa: ${answerText()}</div>`;
+    }
+    if(ok){beep(true);if(practice)confetti(30);const pts=practice?(tries===1?10:5):0;if(pts)addXP(pts,el)}
+    else beep(false);
+    if(practice){
+      const ansSpeech=q.type==='mc'?'alternativa '+'ABCD'[q.answer]+', '+plain(q.options[q.answer]):fmt(q.answer)+' '+(q.unit||'');
+      const expSpeech=q.explain?' Veja o passo a passo.\n'+plain(q.explain):'';
+      autoSpeak(ok?'Muito bem, Enzo! Você acertou! '+(tries===1?'Dez':'Cinco')+' pontos para a '+houseName()+'!'+(tries>1?expSpeech:''):'Não foi dessa vez, mas tudo bem, vamos entender juntos. A resposta certa é '+ansSpeech+'. Vou mostrar a conta passo a passo. Clique em próximo passo para ver cada parte.\n'+plain(stepLines(q)[0]||''));
+      if(q.explain){const row=document.createElement('div');row.style.marginTop='10px';
+        row.appendChild(speakButtons('Ouvir o passo a passo',()=>plain(q.explain)));fb.appendChild(row)}
+    }
+    onDone&&onDone(ok,tries);
+  }
+  function check(ok,el){
+    if(finished) return;
+    tries++;
+    if(ok){el&&el.classList.add('right');finish(true,el);return}
+    el&&el.classList.add('wrong');
+    if(practice&&tries<2&&q.hint){
+      beep(false);
+      fb.innerHTML=`<div class="fb hint"><b>🦉 Ainda não! Vou explicar de novo, de outro jeito:</b><br>💡 ${q.hint}
+        ${q.teach?'<br>👆 Se quiser, releia a explicação do Professor Coruja lá em cima e tente outra vez.':'<br>Tente outra vez, você consegue!'}</div>`;
+      const row=document.createElement('div');row.style.marginTop='10px';
+      row.appendChild(speakButtons('Ouvir de novo',()=>plain(q.hint)));fb.appendChild(row);
+      stepper(fb,stepLines(q),{hideLast:true,title:'🧮 Vamos fazer juntos, passo a passo'});
+      autoSpeak('Ainda não, mas você está quase! Vou explicar de novo, de outro jeito.\n'+plain(q.hint)+'\nTente outra vez, você consegue!');
+      if(el&&el.tagName==='INPUT') setTimeout(()=>{el.classList.remove('wrong');el.focus();el.select()},400);
+    }else finish(false,el);
+  }
+  if(q.type==='mc'){
+    q.options.forEach((o,i)=>{
+      const b=document.createElement('button');b.className='opt';
+      b.innerHTML=`<b>${'ABCD'[i]}</b>${o}`;
+      b.onclick=()=>{b.disabled=true;check(i===q.answer,b);
+        if(finished){area.querySelectorAll('.opt')[q.answer].classList.add('right')}};
+      area.appendChild(b);
+    });
+  }else{
+    area.innerHTML=`<div class="numrow"><input inputmode="decimal" placeholder="sua resposta" autocomplete="off">
+      <span class="unit">${q.unit||''}</span><button class="btn green">Conferir ✔</button></div>
+      <div class="stepcount" style="margin-top:6px">Pode usar vírgula: ex. 0,59 &nbsp;|&nbsp; números grandes: 200000 ou 200 000</div>`;
+    const inp=area.querySelector('input'),btn=area.querySelector('button');
+    const go=()=>{const v=parseNum(inp.value);if(isNaN(v)){inp.focus();return}inp.classList.remove('wrong');check(eq(v,q.answer),inp)};
+    btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+    setTimeout(()=>inp.focus(),50);
+  }
+}
+
+/* =========================================================
+   WIDGET: ESCADINHA DE CONVERSÃO
+   ========================================================= */
+function ladderWidget(el,cfg){
+  const U=cfg.units,F=cfg.factor,fk=k=>cfg.factors?cfg.factors[k]:F;
+  el.innerHTML=`<div class="ladder">
+    <div class="center stepcount">${cfg.header||`⬇️ Descer a escada = <b>multiplicar ×${F}</b> por degrau &nbsp; | &nbsp; ⬆️ Subir = <b>dividir ÷${F}</b> por degrau`}</div>
+    <div class="stairs"></div>
+    <div class="lrow">Quero transformar <input class="lv" value="${cfg.start.v}"><select class="lf"></select> em <select class="lt"></select></div>
+    <div class="lres"></div>
+    <div class="center stepcount" style="margin-top:6px">👆 Dica: clique num degrau para escolher o destino</div></div>`;
+  const inp=el.querySelector('.lv'),sf=el.querySelector('.lf'),st=el.querySelector('.lt'),stairs=el.querySelector('.stairs'),res=el.querySelector('.lres');
+  U.forEach(u=>{sf.add(new Option(u,u));st.add(new Option(u,u))});
+  sf.value=cfg.start.from;st.value=cfg.start.to;
+  function draw(){
+    const i=U.indexOf(sf.value),j=U.indexOf(st.value),v=parseNum(inp.value);
+    const lo=Math.min(i,j),hi=Math.max(i,j);
+    stairs.innerHTML=U.map((u,k)=>`<div class="stair ${k===i?'from':k===j?'to':(k>lo&&k<hi?'path':'')} ${u===cfg.ref?'ref':''}" data-k="${k}" style="margin-top:${k*16}px">${u}${cfg.labels&&cfg.labels[u]?`<small>${cfg.labels[u]}</small>`:''}</div>`).join('');
+    stairs.querySelectorAll('.stair').forEach(s=>s.onclick=()=>{st.value=U[+s.dataset.k];draw()});
+    if(isNaN(v)){res.innerHTML='<div class="center">Digite um número 🙂</div>';return}
+    if(i===j){res.innerHTML=`<div class="center">Mesma unidade: continua <b>${fmt(v)} ${U[i]}</b> 😄</div>`;return}
+    let cur=v,html=`<span class="val">${fmt(cur)} ${U[i]}</span>`;
+    const dir=j>i?1:-1;let casas=0;
+    for(let k=i;k!==j;k+=dir){
+      const f=fk(dir>0?k:k-1);casas+=Math.round(Math.log10(f));
+      cur=dir>0?cur*f:cur/f;
+      html+=`<span class="op">${dir>0?'×':'÷'}${fmt(f)}</span><span class="val ${k+dir===j?'final':''}">${fmt(cur)} ${U[k+dir]}</span>`;
+    }
+    res.innerHTML=`<div class="chain">${html}</div>
+      <div class="center" style="margin-top:10px">${dir>0?'⬇️ Desceu':'⬆️ Subiu'} <b>${Math.abs(j-i)} degrau(s)</b> → a vírgula andou <b>${casas} casa(s) para a ${dir>0?'DIREITA ➡️ (número fica maior)':'ESQUERDA ⬅️ (número fica menor)'}</b></div>`;
+  }
+  inp.oninput=draw;sf.onchange=draw;st.onchange=draw;draw();
+}
+
+/* =========================================================
+   WIDGET: CONSTRUTOR DE CUBINHOS (volume)
+   ========================================================= */
+function cubeWidget(el,cfg){
+  const cubeMode=!!cfg.cube;
+  let c=cfg.c||3,l=cfg.l||2,a=cfg.a||2,shown=null,timer=null;
+  el.innerHTML=`<div class="cubewrap"><svg width="380" height="330" viewBox="0 0 380 330"></svg>
+    <div>${cubeMode?
+      `<div class="sl"><label>Aresta: <span class="va"></span> cubinhos</label><input type="range" min="1" max="6" class="ra"></div>`:
+      `<div class="sl"><label>🟦 Comprimento: <span class="vc"></span></label><input type="range" min="1" max="6" class="rc"></div>
+       <div class="sl"><label>🟩 Largura: <span class="vl"></span></label><input type="range" min="1" max="6" class="rl"></div>
+       <div class="sl"><label>🟧 Altura (camadas): <span class="va"></span></label><input type="range" min="1" max="7" class="ra"></div>`}
+      <button class="btn orange" style="margin-top:8px">▶ Montar camada por camada</button></div></div>
+    <div class="formula"></div><div class="center lay stepcount"></div>`;
+  const svg=el.querySelector('svg'),f=el.querySelector('.formula'),lay=el.querySelector('.lay');
+  const rc=el.querySelector('.rc'),rl=el.querySelector('.rl'),ra=el.querySelector('.ra');
+  if(rc){rc.value=c;rl.value=l}
+  ra.value=a;
+  const s=22,cx=190,cy=170;
+  const P=(x,y,z)=>[cx+(x-y)*s*.866,cy+(x+y)*s*.5-z*s+10];
+  const poly=(pts,fill)=>`<polygon points="${pts.map(p=>P(...p).join(',')).join(' ')}" fill="${fill}" stroke="#1f2544" stroke-width="1"/>`;
+  const hues=[210,150,35,330,265,180,0];
+  function draw(){
+    if(cubeMode){c=l=a=+ra.value}else{c=+rc.value;l=+rl.value;a=+ra.value}
+    const layers=shown===null?a:shown;
+    el.querySelectorAll('.vc').forEach(e=>e.textContent=c);
+    el.querySelectorAll('.vl').forEach(e=>e.textContent=l);
+    el.querySelectorAll('.va').forEach(e=>e.textContent=a);
+    const cubes=[];
+    for(let z=0;z<layers;z++)for(let x=0;x<c;x++)for(let y=0;y<l;y++)cubes.push([x,y,z]);
+    cubes.sort((A,B)=>(A[0]+A[1]+A[2])-(B[0]+B[1]+B[2])||A[2]-B[2]);
+    let h='';
+    // base (chão)
+    h+=poly([[0,0,0],[c,0,0],[c,l,0],[0,l,0]],'#e3e8fb');
+    cubes.forEach(([x,y,z])=>{
+      const hu=hues[z%hues.length];
+      h+=poly([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],`hsl(${hu},85%,78%)`);
+      h+=poly([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],`hsl(${hu},70%,58%)`);
+      h+=poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],`hsl(${hu},75%,67%)`);
+    });
+    svg.innerHTML=h;
+    const V=c*l*a;
+    f.innerHTML=cubeMode?`V = ${a} × ${a} × ${a} = ${a}³ = <span style="color:var(--green)">${V} cubinhos</span>`:
+      `V = ${c} × ${l} × ${a} = <span style="color:var(--green)">${V} cubinhos</span>`;
+    lay.innerHTML=shown===null?`Cada camada tem ${c} × ${l} = <b>${c*l}</b> cubinhos. São <b>${a}</b> camadas → ${c*l} × ${a} = <b>${V}</b>`:
+      `Camada ${layers} de ${a}: já temos ${c*l} × ${layers} = <b>${c*l*layers}</b> cubinhos`;
+  }
+  el.querySelectorAll('input').forEach(i=>i.oninput=()=>{clearInterval(timer);shown=null;draw()});
+  el.querySelector('button').onclick=()=>{
+    clearInterval(timer);shown=0;draw();
+    timer=setInterval(()=>{shown++;draw();if(shown>=a){clearInterval(timer);setTimeout(()=>{shown=null;draw()},1200)}},800);
+  };
+  draw();
+}
+
+/* =========================================================
+   WIDGET: MASSA x PESO nos planetas
+   ========================================================= */
+function planetWidget(el){
+  const P=[['🌍 Terra',1,'Aqui a gravidade é a normal.'],['🌙 Lua',1/6,'A gravidade da Lua é 6 vezes MENOR → peso 6 vezes menor!'],['🔴 Marte',.38,'Em Marte você se sentiria bem levinho.'],['🪐 Júpiter',2.5,'Júpiter puxa forte! Peso mais de 2 vezes maior.']];
+  el.innerHTML=`<div class="center">O Enzo 🧒 tem <b>40 kg</b> de massa. Escolha um lugar para ele viajar:</div>
+   <div class="planets"></div>
+   <div class="meter"><b>⚖️ Massa</b><div class="bar"><div class="m1" style="width:40%;background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></div></div><b class="t1">40 kg</b></div>
+   <div class="meter"><b>⬇️ Peso (força)</b><div class="bar"><div class="m2"></div></div><b class="t2"></b></div>
+   <div class="center msg" style="margin-top:8px"></div>`;
+  const box=el.querySelector('.planets');
+  function sel(k){
+    box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
+    const g=P[k][1];
+    el.querySelector('.m2').style.width=Math.min(100,40*g)+'%';
+    el.querySelector('.t2').textContent=(g===1?'normal':g<1?'÷'+(g===1/6?6:fmt(1/g)):'×'+fmt(g));
+    el.querySelector('.msg').innerHTML=`${P[k][2]}<br><b style="color:var(--purple)">Mas a MASSA continua 40 kg! Ele é feito da mesma "quantidade de Enzo" 😄</b>`;
+  }
+  P.forEach((p,k)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>sel(k);box.appendChild(b)});
+  sel(0);
+}
+
+/* =========================================================
+   LIÇÕES
+   ========================================================= */
+const LESSONS={
+massa:{title:'1. Aula de Poções: Medidas de Massa',emoji:'🧪',color:'linear-gradient(135deg,#3b82f6,#8b5cf6)',
+ desc:'Massa x peso, balanças, t, kg, g e mg',
+ steps:[
+  {html:`<h2>⚖️ Massa NÃO é peso! Você sabia?</h2>
+   <div class="two">
+    <div class="box b-blue"><div class="big">🧱 MASSA</div>É a <b>quantidade de matéria</b> que um objeto tem.<br>➡️ <b>NÃO muda</b> de lugar para lugar.<br>Sua massa é a mesma aqui e na Lua!</div>
+    <div class="box b-pink"><div class="big">🧲 PESO</div>É a <b>força da gravidade</b> puxando a massa.<br>➡️ <b>MUDA</b> de lugar para lugar.<br>Na Lua, seu peso é <b>6 vezes menor</b>.</div>
+   </div>
+   <div class="tip">No dia a dia a gente fala "meu peso é 40 kg", mas o certo seria "minha <b>massa</b> é 40 kg". Quilograma mede <b>massa</b>!</div>`},
+  {html:`<h2>🚀 Experimento: viaje pelo espaço!</h2><div id="w-planet"></div>`,init:el=>planetWidget(el.querySelector('#w-planet'))},
+  {q:{type:'mc',tag:'Pergunta rápida',q:'Se o Enzo for passear na Lua, a MASSA dele vai:',options:['Diminuir 6 vezes','Continuar igual','Aumentar','Virar zero'],answer:1,
+     hint:'Lembra: massa é a quantidade de matéria. Ele perde algum pedaço indo pra Lua? 😄',
+     explain:'A <b>massa não muda</b> de lugar para lugar. O que muda na Lua é o <b>peso</b> (a força da gravidade), que fica 6 vezes menor.'}},
+  {html:`<h2>🔧 Instrumentos de medida: as balanças</h2>
+   <div class="two">
+    <div class="box b-yellow">📱 <b>Digital</b><br>Cozinha, açougues, mercados.</div>
+    <div class="box b-green">🧳 <b>Plataforma</b><br>Aeroportos (malas), depósitos.</div>
+    <div class="box b-blue">🚛 <b>Rodoviária</b><br>Estradas, postos de pesagem (pesa caminhões!).</div>
+    <div class="box b-pink">🔬 <b>Precisão</b><br>Laboratórios, farmácias (coisas bem levinhas).</div>
+   </div>`},
+  {q:{type:'mc',tag:'Pergunta rápida',q:'Para pesar um caminhão carregado na estrada, usamos a balança:',options:['De precisão','Digital de cozinha','Rodoviária','De farmácia'],answer:2,
+     hint:'Pense: estrada = rodo... 🚛',explain:'A balança <b>rodoviária</b> fica nas estradas e aguenta a massa enorme dos caminhões.'}},
+  {html:`<h2>📦 As unidades de massa</h2>
+   <p>A unidade principal é o <b>quilograma (kg)</b>. Mas usamos outras:</p>
+   <table class="t"><tr><th>Unidade</th><th>Usamos para…</th><th>Exemplo</th></tr>
+   <tr><td><b>tonelada (t)</b></td><td>coisas MUITO pesadas</td><td>🚗 carro ≈ 1 t &nbsp; 🐋 baleia = 200 t</td></tr>
+   <tr><td><b>quilograma (kg)</b></td><td>coisas do dia a dia</td><td>🍬 pacote de açúcar = 1 kg</td></tr>
+   <tr><td><b>grama (g)</b></td><td>coisas leves</td><td>🍇 uma uva passa ≈ 1 g</td></tr>
+   <tr><td><b>miligrama (mg)</b></td><td>coisas levíssimas</td><td>💊 remédios</td></tr></table>
+   <div class="center big" style="margin-top:10px">🚂 O TRENZINHO DO MIL</div>
+   <div class="center" style="font-size:22px"><b>t</b> ➜ <b>kg</b> ➜ <b>g</b> ➜ <b>mg</b></div>
+   <div class="center">1 t = 1 000 kg &nbsp;•&nbsp; 1 kg = 1 000 g &nbsp;•&nbsp; 1 g = 1 000 mg</div>
+   <div class="tip">De uma unidade para a vizinha é sempre <b>× 1 000</b> (indo para a menor) ou <b>÷ 1 000</b> (indo para a maior).</div>`},
+  {html:`<h2>🎮 Brinque com o trenzinho do mil</h2><p>Mude o número e as unidades e veja a mágica acontecer:</p><div id="w-l1"></div>`,
+   init:el=>ladderWidget(el.querySelector('#w-l1'),{units:['t','kg','g','mg'],factor:1000,start:{v:'200',from:'t',to:'kg'}})},
+  {html:`<h2>✨ Truque da vírgula (multiplicar e dividir rapidinho)</h2>
+   <div class="two">
+    <div class="box b-green"><b>× 10, × 100, × 1 000</b><br>A vírgula anda para a <b>DIREITA ➡️</b> (1, 2 ou 3 casas). Se faltar casa, coloca zero.<br><br>3,73 × 1 000 = <b>3 730</b><br>0,072 × 1 000 = <b>72</b><br>200 × 1 000 = <b>200 000</b></div>
+    <div class="box b-pink"><b>÷ 10, ÷ 100, ÷ 1 000</b><br>A vírgula anda para a <b>ESQUERDA ⬅️</b>. Se faltar casa, coloca zero na frente.<br><br>590 ÷ 1 000 = <b>0,59</b><br>6 500 ÷ 1 000 = <b>6,5</b><br>51 ÷ 1 000 = <b>0,051</b></div>
+   </div>
+   <div class="tip">Quantidade de zeros = quantidade de casas que a vírgula anda. 1 000 tem 3 zeros → 3 casas!</div>`},
+  {q:{type:'num',tag:'Treino',q:'Quantos gramas tem <b>2 kg</b> de arroz?',answer:2000,unit:'g',hint:'kg → g: desce no trenzinho = × 1 000',explain:'2 × 1 000 = <b>2 000 g</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Um pacote tem <b>6 500 g</b> de carne. Quantos <b>kg</b> são?',answer:6.5,unit:'kg',hint:'g → kg: sobe = ÷ 1 000. A vírgula anda 3 casas para a esquerda.',explain:'6 500 ÷ 1 000 = <b>6,5 kg</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Um caminhão leva <b>3,5 t</b> de carga. Quantos <b>kg</b> são?',answer:3500,unit:'kg',hint:'t ➜ kg: × 1 000. A vírgula anda 3 casas para a direita.',explain:'3,5 × 1 000 = <b>3 500 kg</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Quanto é <b>2 kg + 500 g</b>, em gramas?',answer:2500,unit:'g',hint:'Troque o kg por gramas: 2 × 1 000 = ? Depois some os 500 g.',explain:'2 kg × 1 000 = 2 000 g<br>2 000 + 500 = <b>2 500 g</b>'}},
+  {html:`<h2>🧮 Como somar massas de unidades diferentes</h2>
+   <p>Exemplo: Hagrid comprou <b>12 kg</b> de ração, <b>6 500 g</b> de carne e <b>9,5 kg</b> de frutas. Quantos kg no total?</p>
+   <div class="tip">Primeiro tudo na mesma unidade. Depois a conta armada, com <b>vírgula embaixo de vírgula</b>.</div>`,
+   ex:[{title:'🧮 A conta, passo a passo (clique para ver cada passo)',lines:['Só a carne está em gramas. Vamos passar para kg: 6 500 g ÷ 1 000 = 6,5 kg','Agora está tudo em kg. Somamos: 12 + 6,5 + 9,5 = 28 kg','Resposta: <b>28 kg</b>']}]},
+  {drill:{topic:'massa',idx:[0,1,2,3,4],n:5,title:'Treino de transformações de massa'}},
+  {drill:{topic:'massa',idx:[5,6,7],n:3,title:'Treino de problemas de massa'}},
+ ]},
+comp:{title:'2. Aula de Voo: Medidas de Comprimento',emoji:'🧹',color:'linear-gradient(135deg,#ec4899,#f59e0b)',
+ desc:'Quilômetro, metro, centímetro e milímetro',
+ steps:[
+  {html:`<h2>📏 Medidas de comprimento</h2>
+   <p>A unidade padrão é o <b>metro (m)</b>.</p>
+   <p>Na prova caem quatro unidades: <b>quilômetro (km)</b>, <b>metro (m)</b>, <b>centímetro (cm)</b> e <b>milímetro (mm)</b>.</p>
+   <div class="box b-blue center" style="font-size:22px">1 quilômetro = <b>1 000</b> metros<br>1 metro = <b>100</b> centímetros<br>1 metro = <b>1 000</b> milímetros<br>1 centímetro = <b>10</b> milímetros</div>
+   <div class="two" style="margin-top:14px">
+    <div class="box b-green center"><b>Metros ➜ centímetros</b><br><span class="big">× 100</span><br>2 m = 200 cm</div>
+    <div class="box b-pink center"><b>Centímetros ➜ metros</b><br><span class="big">÷ 100</span><br>360 cm = 3,6 m</div>
+   </div>
+   <div class="two" style="margin-top:14px">
+    <div class="box b-green center"><b>Quilômetros ➜ metros</b><br><span class="big">× 1 000</span><br>2 km = 2 000 m</div>
+    <div class="box b-pink center"><b>Metros ➜ quilômetros</b><br><span class="big">÷ 1 000</span><br>2 500 m = 2,5 km</div>
+   </div>
+   <div class="tip">O <b>quilômetro</b> é para distâncias grandes, como de uma cidade a outra. O <b>centímetro</b>, para coisas pequenas, como uma varinha. O <b>milímetro</b>, para coisas minúsculas, como a grossura de uma moeda: olhe numa régua, são os risquinhos pequenos!</div>`},
+  {html:`<h2>🪜 Os quatro degraus: km, m, cm e mm</h2>
+   <div class="center" style="font-size:24px"><b>km</b> ➜ <b style="color:var(--purple)">m</b> ➜ <b>cm</b> ➜ <b>mm</b></div>
+   <div class="tip">Indo para a unidade <b>menor</b> (descendo), o número <b>cresce</b>: multiplica. Indo para a unidade <b>maior</b> (subindo), o número <b>diminui</b>: divide.</div>
+   <div id="w-l3"></div>`,
+   init:el=>ladderWidget(el.querySelector('#w-l3'),{units:['km','m','cm','mm'],factors:[1000,100,10],ref:'m',start:{v:'2',from:'km',to:'m'},
+     header:'<b>km ➜ m</b>: × 1 000 &nbsp; | &nbsp; <b>m ➜ cm</b>: × 100 &nbsp; | &nbsp; <b>cm ➜ mm</b>: × 10 &nbsp; | &nbsp; voltando, é só dividir'})},
+  {q:{type:'num',tag:'Treino',q:'Uma varinha mede <b>30 cm</b>. Quantos <b>milímetros</b> são?',answer:300,unit:'mm',hint:'1 cm = 10 mm. Faça 30 × 10.',explain:'30 × 10 = <b>300 mm</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Transforme <b>2 m</b> em <b>milímetros</b>.',answer:2000,unit:'mm',hint:'1 m = 1 000 mm. Faça 2 × 1 000.',explain:'2 × 1 000 = <b>2 000 mm</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Quantos centímetros tem <b>3,6 m</b>?',answer:360,unit:'cm',hint:'m → cm: × 100 (vírgula anda 2 casas para a direita).',explain:'3,6 × 100 = <b>360 cm</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Um barbante de <b>360 cm</b> vai ser cortado em pedaços de <b>40 cm</b>. Quantos pedaços?',answer:9,unit:'pedaços',hint:'É uma divisão: 360 ÷ 40. Pense: 40 × ? = 360',explain:'360 ÷ 40 = <b>9 pedaços</b> (porque 40 × 9 = 360)'}},
+  {html:`<h2>⚠️ Regra de ouro para SOMAR medidas</h2>
+   <div class="box b-yellow big center">Antes de somar, coloque TUDO na MESMA unidade!</div>
+   <p>Exemplo: <b>2 km + 500 m</b> em metros:</p>
+   <div class="tip">Não pode somar "2 + 500" direto. É como dinheiro: antes de contar, a gente troca as notas por moedas iguais! 🪙</div>`,
+   ex:[{title:'🧮 A conta, passo a passo (clique para ver cada passo)',lines:['Trocamos o quilômetro por metros: 2 km × 1 000 = 2 000 m','Os 500 m já estão em metros, não precisa mexer.','Agora somamos: 2 000 + 500 = 2 500 m','Resposta: <b>2 500 m</b>']}]},
+  {q:{type:'num',tag:'Treino',q:'Quanto é <b>1,5 km + 300 m</b>, em metros?',answer:1800,unit:'m',hint:'Primeiro: 1,5 km × 1 000 = ? m',explain:'1,5 km × 1 000 = 1 500 m<br>1 500 + 300 = <b>1 800 m</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Quanto é <b>4 km + 200 m</b>, em metros?',answer:4200,unit:'m',hint:'Troque o km por metros: 4 × 1 000 = ? Depois some os 200 m.',explain:'4 km × 1 000 = 4 000 m<br>4 000 + 200 = <b>4 200 m</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Transforme <b>2 500 m</b> em <b>quilômetros</b>.',answer:2.5,unit:'km',hint:'m ➜ km: divide por 1 000. A vírgula anda 3 casas para a esquerda.',explain:'2 500 ÷ 1 000 = <b>2,5 km</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Quanto é <b>2 m + 50 cm</b>, em centímetros?',answer:250,unit:'cm',hint:'Troque o metro por centímetros: 2 × 100 = ? Depois some os 50 cm.',explain:'2 m × 100 = 200 cm<br>200 + 50 = <b>250 cm</b>'}},
+  {drill:{topic:'comp',idx:[0,1,2,3,6,7,8],n:7,title:'Treino de transformações de comprimento'}},
+  {drill:{topic:'comp',idx:[9,10,4,5],n:4,title:'Treino de problemas de comprimento'}},
+ ]},
+vol:{title:'3. Aula de Feitiços: Volume',emoji:'🔮',color:'linear-gradient(135deg,#10b981,#14b8a6)',
+ desc:'Empilhar cubinhos, volume do cubo, m³, L e mL',
+ steps:[
+  {html:`<h2>🧊 O que é volume?</h2>
+   <p><b>Volume</b> é o <b>espaço</b> que um objeto ocupa. Um jeito fácil de medir: contar quantos <b>cubinhos</b> cabem dentro dele!</p>
+   <div class="box b-green big center">Volume = comprimento × largura × altura</div>
+   <div class="tip">Pense em <b>camadas</b>: conte os cubinhos de UMA camada (comprimento × largura) e multiplique pelo número de camadas (altura).</div>`},
+  {html:`<h2>🎮 Construtor de blocos</h2><p>Mexa nos controles e clique em <b>Montar camada por camada</b>:</p><div id="w-c1"></div>`,
+   init:el=>cubeWidget(el.querySelector('#w-c1'),{c:4,l:3,a:2})},
+  {q:{type:'num',tag:'Treino',q:'Um bloco tem 5 cubinhos de comprimento, 2 de largura e 3 de altura. Quantos cubinhos ao todo?',answer:30,unit:'cubinhos',hint:'Uma camada: 5 × 2 = 10. Quantas camadas?',explain:'5 × 2 = 10 por camada. 10 × 3 camadas = <b>30 cubinhos</b>'}},
+  {html:`<h2>🎲 Volume do CUBO</h2>
+   <p>O cubo tem todas as arestas (lados) <b>iguais</b>. Então:</p>
+   <div class="box b-purple big center">V = aresta × aresta × aresta = a³</div>
+   <p class="center">Aresta 2 → 2 × 2 × 2 = <b>8</b> &nbsp; | &nbsp; Aresta 3 → 3 × 3 × 3 = <b>27</b> &nbsp; | &nbsp; Aresta 4 → 4³ = <b>64</b></p>
+   <div id="w-c2"></div>`,
+   init:el=>cubeWidget(el.querySelector('#w-c2'),{cube:true,a:3})},
+  {q:{type:'mc',tag:'Treino',q:'Um bloco tem base de 6 × 6 cubinhos e <b>6 camadas</b>. Quantos cubinhos tem?',options:['6 × 3 = 18','6³ = 216','6² = 36','6 + 6 + 6 = 18'],answer:1,hint:'É um cubo! 6 × 6 × 6 = ?',explain:'6 × 6 = 36 por camada. 36 × 6 = <b>216 = 6³</b>. E se tivesse 7 camadas? 216 + 36 = 252 (uma camada a mais!)'}},
+  {html:`<h2>📦 Unidades de volume e capacidade</h2>
+   <table class="t"><tr><th>Unidade</th><th>É igual a…</th><th>Usamos para…</th></tr>
+   <tr><td><b>m³</b> (metro cúbico)</td><td>1 000 litros</td><td>🚰 caixa-d'água, 🚛 caminhão, 🏊 piscina</td></tr>
+   <tr><td><b>L</b> (litro) = dm³</td><td>1 000 mL</td><td>🥛 caixa de leite, garrafa de refri</td></tr>
+   <tr><td><b>mL</b> (mililitro) = cm³</td><td>um cubinho de 1 cm</td><td>💊 frasco de remédio, colherada</td></tr></table>
+   <div class="tip">Líquido não tem forma própria: ele toma a forma do recipiente. Para líquidos usamos <b>L</b> e <b>mL</b>.<br>Coisa <b>pequena</b> → unidade pequena (mL, cm³). Coisa <b>grande</b> → unidade grande (m³).</div>
+   <div class="box b-yellow center"><b>Por que 1 m³ = 1 000 L?</b><br>1 m = 100 cm. Num cubo de 1 m cabem 100 × 100 × 100 = <b>1 000 000 cubinhos de 1 cm³</b> = 1 000 000 mL = <b>1 000 L</b> 🤯</div>`},
+  {html:`<h2>🪜 Escadinha do volume (de 1 000 em 1 000!)</h2><div id="w-l4"></div>`,
+   init:el=>ladderWidget(el.querySelector('#w-l4'),{units:['m³','dm³','cm³'],labels:{'m³':'caixa-d\'água','dm³':'= 1 L','cm³':'= 1 mL'},factor:1000,start:{v:'1',from:'m³',to:'cm³'}})},
+  {q:{type:'mc',tag:'Treino',q:'Qual a melhor unidade para medir a água de uma <b>piscina</b>?',options:['mL','cm³','m³','mg'],answer:2,hint:'Piscina é grande ou pequena? E mg é unidade de massa, não de volume!',explain:'Piscina é enorme → <b>m³</b>. (mg mede massa, não volume!)'}},
+  {q:{type:'num',tag:'Treino',q:'Uma garrafa tem <b>2 L</b>. Quantos <b>mL</b> são?',answer:2000,unit:'mL',hint:'1 L = 1 000 mL',explain:'2 × 1 000 = <b>2 000 mL</b>'}},
+  {q:{type:'num',tag:'Treino',q:'Um caminhão leva <b>8 m³</b>. Cada caixa cúbica tem aresta de <b>1 m</b>. Quantas caixas cabem?',answer:8,unit:'caixas',hint:'Cada caixa: 1 × 1 × 1 = 1 m³.',explain:'8 m³ ÷ 1 m³ = <b>8 caixas</b>'}},
+  {drill:{topic:'vol',idx:[0,1,6,5],n:4,title:'Treino de cubinhos e blocos'}},
+  {drill:{topic:'vol',idx:[2,4,3,7,9],n:5,title:'Treino de litros, mililitros e metros cúbicos'}},
+ ]}
+};
+
+/* =========================================================
+   EXERCÍCIOS DA PROVA (os da lista da professora)
+   ========================================================= */
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+/* Os números da lista são sorteados cada vez que a página abre: mesmo tipo de questão da professora, números novos */
+function makeProva(){
+  const L=[];
+  {const T=pick([90,110,120,130,140,150,160,170,180,190]);
+   L.push({type:'mc',tag:'Massa',q:`🐋 <b>Criaturas colossais!</b> A baleia-azul é o maior mamífero que já existiu. Uma delas tem 30 metros de comprimento e <b>${T} toneladas</b>. Transformando a massa dessa baleia em <b>quilogramas</b>, o resultado é:`,options:[T*10,T*100,T*1000,T*10000].map(fmt),answer:2,
+    hint:`1 tonelada = 1 000 kg. Então é ${T} × 1 000 (coloque 3 zeros).`,explain:`t → kg: × 1 000.<br>${T} × 1 000 = <b>${fmt(T*1000)} kg</b>`});}
+  {const n=pick([310,340,370,420,460,480,530,560,610,640,680,720,760,830,870]);
+   L.push({type:'mc',tag:'Massa',q:`❤️ O coração de uma baleia-azul pode pesar <b>${n} kg</b>. Qual alternativa representa a mesma massa em <b>toneladas</b>?`,options:[n/10000,n/1000,n/100,n/10].map(fmt),answer:1,
+    hint:'kg → t: divide por 1 000. A vírgula anda 3 casas para a esquerda.',explain:`${n} ÷ 1 000 = <b>${fmt(n/1000)} t</b>. (Faz sentido: ${n} kg é menos que 1 000 kg, então dá menos que 1 tonelada!)`});}
+  {const ar=RI(9,16),fe=RI(5,11),ca=RI(3,8)*1000+500,le=RI(11,19)*1000,fr=RI(4,11)+.5,tot=clean(ar+fe+ca/1000+le/1000+fr);
+   const tab=`<table class="t"><tr><th>Alimento</th><th>Massa comprada</th></tr><tr><td>Arroz</td><td>${ar} kg</td></tr><tr><td>Feijão</td><td>${fe} kg</td></tr><tr><td>Carne</td><td>${fmt(ca)} g</td></tr><tr><td>Legumes</td><td>${fmt(le)} g</td></tr><tr><td>Frutas</td><td>${fmt(fr)} kg</td></tr></table>`;
+   L.push({type:'num',unit:'kg',tag:'Massa',q:'🍎 Dona Marlene é nutricionista e comprou estes alimentos:'+tab+'<b>a)</b> Qual é a massa total, em <b>quilogramas</b>?',answer:tot,
+    hint:'Cuidado! Carne e legumes estão em GRAMAS. Transforme em kg primeiro (÷ 1 000).',explain:`Carne: ${fmt(ca)} g ÷ 1 000 = ${fmt(ca/1000)} kg<br>Legumes: ${fmt(le)} g ÷ 1 000 = ${fmt(le/1000)} kg<br>Soma: ${ar} + ${fe} + ${fmt(ca/1000)} + ${fmt(le/1000)} + ${fmt(fr)} = <b>${fmt(tot)} kg</b>`});
+   L.push({type:'num',unit:'t',tag:'Massa',q:`🍎 Dona Marlene (continuação)<br><b>b)</b> Represente a massa total de <b>${fmt(tot)} kg</b> em <b>toneladas</b>.`,answer:tot/1000,
+    hint:'kg → t: ÷ 1 000. A vírgula anda 3 casas para a esquerda. Se faltar casa, complete com zero.',explain:`${fmt(tot)} ÷ 1 000 = <b>${fmt(tot/1000)} t</b>`});}
+  {let g;do{g=RI(12,98)}while(g===72||g%10===0);
+   L.push({type:'num',unit:'mg',tag:'Massa',q:`Augusto transformou <b>${fmt(g/1000)} quilogramas</b> em <b>miligramas</b>. Sabendo que ele acertou, qual valor ele obteve?`,answer:g*1000,
+    hint:'São 2 vagões do trenzinho: kg → g (× 1 000) e depois g → mg (× 1 000).',explain:`${fmt(g/1000)} kg × 1 000 = ${g} g<br>${g} g × 1 000 = <b>${fmt(g*1000)} mg</b>`});}
+  {let p,n;do{p=pick([20,30,40,50,60]);n=RI(6,12)}while(p===40&&n===9);const cm=p*n;
+   L.push({type:'mc',tag:'Comprimento',q:`✂️ Um barbante de <b>${fmt(cm/100)} metros</b> foi cortado em pedaços de <b>${p} centímetros</b>. Quantos pedaços inteiros foram obtidos?`,options:[n-2,n-1,n,n+1].map(k=>k+' pedaços'),answer:2,
+    hint:`Coloque tudo em cm: ${fmt(cm/100)} m × 100 = ? cm. Depois divida por ${p}.`,explain:`${fmt(cm/100)} m × 100 = ${cm} cm<br>${cm} ÷ ${p} = <b>${n} pedaços</b>`});}
+  {const km=RI(105,495),b=RI(120,590)*10,c=RI(12,95)*10000,t=km*10+b+c/100;
+   L.push({type:'num',unit:'m',tag:'Comprimento',q:`🏃 Marcos percorreu três distâncias: <b>${fmt(km/100)} km</b>; <b>${fmt(b)} m</b> e <b>${fmt(c)} cm</b>. Qual foi a distância total em <b>metros</b>?`,answer:t,
+    hint:'Leve tudo para metros (km ➜ m: × 1 000; cm ➜ m: ÷ 100) e só depois some.',explain:`${fmt(km/100)} km × 1 000 = ${fmt(km*10)} m<br>${fmt(b)} m já está em metros<br>${fmt(c)} cm ÷ 100 = ${fmt(c/100)} m<br>Total: ${fmt(km*10)} + ${fmt(b)} + ${fmt(c/100)} = <b>${fmt(t)} m</b>`});}
+  {const C=pick([400,600,800,1200,1500]),n=RI(3,8),p=pick([300,400,500,600,700,800,900]),t=(C+n*p)/1000;
+   L.push({type:'num',unit:'kg',tag:'Massa',q:`📦 Uma caixa vazia tem massa de <b>${fmt(C/1000)} kg</b>. Foram colocados <b>${n} livros</b> de <b>${p} gramas</b> cada. Qual a massa total da encomenda em <b>quilogramas</b>?`,answer:t,
+    hint:`Todos os livros: ${n} × ${p} = ? gramas. Passe para kg (÷ 1 000) e não esqueça a caixa!`,explain:`${n} × ${p} = ${fmt(n*p)} g (todos os livros)<br>${fmt(n*p)} g ÷ 1 000 = ${fmt(n*p/1000)} kg<br>${fmt(n*p/1000)} kg + ${fmt(C/1000)} kg (caixa) = <b>${fmt(t)} kg</b>`});}
+  {const A=RI(21,99)*5,B=RI(11,59)*10,D=RI(11,39)*10,kg=A+B+D;
+   L.push({type:'num',unit:'t',tag:'Massa',q:`🍌 Na barraca há <b>${A} kg</b> de maçã, <b>${fmt(B*1000)} g</b> de banana e <b>${fmt(D/1000)} t</b> de morango. Qual a massa total em <b>toneladas</b>?`,answer:kg/1000,
+    hint:'Passe tudo para kg: g ➜ kg é ÷ 1 000; t ➜ kg é × 1 000. Some e depois ÷ 1 000 para ter toneladas.',explain:`${fmt(B*1000)} g ÷ 1 000 = ${B} kg<br>${fmt(D/1000)} t × 1 000 = ${D} kg<br>${A} + ${B} + ${D} = ${fmt(kg)} kg<br>${fmt(kg)} ÷ 1 000 = <b>${fmt(kg/1000)} t</b>`});}
+  {const x=pick([5,6,7,9,10,11,12,14,15]);
+   L.push({type:'mc',tag:'Volume',q:`🚛 Um caminhão pode transportar <b>${x} m³</b>. As mercadorias vão em caixas cúbicas de aresta <b>1 m</b>. Quantas caixas cabem?`,options:[x-2,x,2*x,x*x].map(String),answer:1,
+    hint:'Cada caixa: 1 m × 1 m × 1 m = 1 m³.',explain:`Cada caixa ocupa 1 m³. Então ${x} m³ ÷ 1 m³ = <b>${x} caixas</b>`});}
+  {const right='remédio → mL; leite → L; caixa-d\'água → m³; cubo → cm³',o=shuffle([right,'remédio → m³; leite → km³; caixa-d\'água → cm³; cubo → L','remédio → km³; leite → cm³; caixa-d\'água → mL; cubo → m³','remédio → L; leite → km³; caixa-d\'água → cm³; cubo → mL']);
+   L.push({type:'mc',tag:'Volume',q:'Qual alternativa associa cada embalagem à unidade mais adequada: <b>frasco de remédio, caixa de leite, caixa-d\'água</b> e <b>cubo pequeno de laboratório</b>?',options:o,answer:o.indexOf(right),
+    hint:'Pequeno → unidade pequena (mL, cm³). Grande → unidade grande (m³). km³ é gigante, do tamanho de um lago!',explain:'Remédio é pouquinho → <b>mL</b>. Leite → <b>L</b>. Caixa-d\'água é grande → <b>m³</b>. Cubinho de laboratório → <b>cm³</b>.'});}
+  {const [A,d]=pick([[3,0.5],[1.5,0.5],[6,2],[8,2],[10,2],[3,1],[12,3],[5,1],[9,1.5],[4,1]]),k=A/d;
+   L.push({type:'mc',tag:'Volume',q:`🔮 Em uma caixa cúbica de aresta <b>${fmt(A)} cm</b>, qual é a maior quantidade de bolinhas de gude de <b>${fmt(d)} cm de diâmetro</b> que conseguimos colocar?`,options:[k,2*k,k*k,k**3].map(String),answer:3,
+    hint:`Quantas bolinhas cabem em fila numa aresta? ${fmt(A)} ÷ ${fmt(d)} = ? Depois pense em comprimento × largura × altura.`,explain:`Em cada aresta cabem ${fmt(A)} ÷ ${fmt(d)} = ${k} bolinhas.<br>${k} × ${k} = ${k*k} numa camada<br>${k*k} × ${k} camadas = <b>${k**3}</b> (= ${k}³)`});}
+  {const [m,s]=pick([[2,1],[1,2],[1,5],[1,10],[2,10],[3,10],[2,5],[2,2]]),k=m*100/s;
+   L.push({type:'num',unit:'cubinhos',tag:'Volume',q:`🧊 Um reservatório tem forma de cubo com aresta de <b>${m} m</b>. Quantos cubinhos de <b>${s} cm</b> de aresta são necessários para enchê-lo?`,answer:k**3,
+    hint:`${m} m = ${m*100} cm. `+(s>1?`Em cada aresta cabem ${m*100} ÷ ${s} = ${k} cubinhos.`:`Então cabem ${k} cubinhos em cada aresta.`)+` Faça ${k} × ${k} × ${k}.`,
+    explain:`${m} m × 100 = ${m*100} cm`+(s>1?`<br>${m*100} ÷ ${s} = ${k} cubinhos em cada aresta`:'')+`<br>${k} × ${k} = ${fmt(k*k)} por camada<br>${fmt(k*k)} × ${k} camadas = <b>${fmt(k**3)} cubinhos</b>`});}
+  {const N=pick([250000,500000,750000,2000000,3000000,80000,45000,120000,600000,4000000]);
+   L.push({type:'num',unit:'L',tag:'Volume',q:`💧 Cada cubinho de 1 cm³ tem capacidade de <b>1 mL</b>. Um reservatório tem ${fmt(N)} cubinhos. Quantos <b>litros</b> cabem nele?`,answer:N/1000,
+    hint:`São ${fmt(N)} mL. Para passar de mL para L, divida por 1 000.`,explain:`${fmt(N)} mL ÷ 1 000 = <b>${fmt(N/1000)} L</b>. (Lembre: 1 L = 1 000 mL e 1 m³ = 1 000 L!)`});}
+  {const n=pick([3,4,5,7,8,9]),right=`${n}³ + ${n*n}`;
+   L.push({type:'mc',tag:'Volume',q:`🧱 Uma professora monta uma base quadrada com <b>${n} cubinhos de comprimento e ${n} de largura</b>. Depois empilha camadas iguais até ficar com <b>${n+1} camadas</b>. A quantidade de cubinhos é:`,options:[`${n}³`,`${n}⁴`,`${n}⁵`,right],answer:3,
+    hint:`Cada camada tem ${n} × ${n} = ${n*n}. Quanto dá ${n*n} × ${n+1}? E quanto é ${n}³ = ${n} × ${n} × ${n}?`,explain:`${n*n} × ${n+1} = ${n*n*(n+1)} cubinhos.<br>${n}³ = ${n} × ${n} × ${n} = ${n**3} (isso seria só ${n} camadas).<br>A ${n+1}ª camada tem mais ${n*n} → ${n**3} + ${n*n} = ${n*n*(n+1)} = <b>${n}³ + ${n*n}</b> ✅`});}
+  return L;
+}
+const PROVA=makeProva();
+
+/* Explicação do professor ANTES de cada exercício da lista (com um exemplo parecido, de números diferentes) */
+const TEACH=[
+ `<p>A <b>tonelada (t)</b> é usada para coisas muito pesadas, como carros, elefantes e baleias.</p><p>A regra é: <b>1 t = 1 000 kg</b>. Para passar de toneladas para quilogramas, a gente <b>multiplica por 1 000</b>. O truque: é só colocar <b>3 zeros</b> no final!</p><p><b>Exemplo parecido:</b> um elefante de 5 t. Fazemos 5 × 1 000 = <b>5 000 kg</b>.</p><p>Agora é a sua vez, com a baleia!</p>`,
+ `<p>Agora é o caminho <b>contrário</b>: de quilogramas para toneladas. Se antes multiplicamos, agora a gente <b>divide por 1 000</b>.</p><p>Truque da vírgula: dividir por 1 000 é andar com a vírgula <b>3 casas para a esquerda</b>. Se faltar casa, coloca zero na frente.</p><p><b>Exemplo parecido:</b> 250 kg em toneladas. A vírgula está escondida no final: 250,0. Andando 3 casas para a esquerda fica <b>0,25 t</b>.</p><p>Confira se faz sentido: 250 kg é menos que 1 000 kg, então tem que dar menos que 1 tonelada.</p>`,
+ `<p>Atenção, essa tem uma <b>pegadinha</b>! Na tabela, alguns alimentos estão em <b>kg</b> e outros em <b>g</b>. Não pode somar unidades diferentes.</p><p>Então são 2 passos:</p><ol><li>Transforme o que está em gramas para quilogramas: <b>divida por 1 000</b>.</li><li>Só depois <b>some tudo</b>.</li></ol><p><b>Exemplo parecido:</b> 3 kg de batata e 2 500 g de cenoura. Primeiro: 2 500 g ÷ 1 000 = 2,5 kg. Depois: 3 + 2,5 = <b>5,5 kg</b>.</p><p>Dica: pegue papel e lápis e escreva cada alimento já em kg, um embaixo do outro.</p>`,
+ `<p>Aqui é só transformar o total de quilogramas em toneladas: <b>dividir por 1 000</b>, ou seja, a vírgula anda <b>3 casas para a esquerda</b>.</p><p>Quando o número é pequeno, faltam casas. Aí a gente <b>completa com zeros</b> na frente.</p><p><b>Exemplo parecido:</b> 85 kg em toneladas. Anda uma casa: 8,5. Duas casas: 0,85. Três casas: <b>0,085 t</b>.</p>`,
+ `<p>De quilograma até miligrama são <b>dois vagões</b> do trenzinho: <b>kg ➜ g ➜ mg</b>. Cada vagão é <b>× 1 000</b>.</p><p>Então fazemos em 2 etapas, com calma:</p><ol><li>kg para g: × 1 000 (vírgula 3 casas para a direita).</li><li>g para mg: × 1 000 de novo (põe 3 zeros).</li></ol><p><b>Exemplo parecido:</b> 0,005 kg. Primeiro: 0,005 × 1 000 = 5 g. Depois: 5 × 1 000 = <b>5 000 mg</b>.</p>`,
+ `<p>Para saber quantos pedaços cabem, a gente <b>divide</b> o tamanho total pelo tamanho de cada pedaço. Mas antes, os dois têm que estar na <b>mesma unidade</b>!</p><p>Lembre: <b>metros ➜ centímetros: × 100</b>.</p><p><b>Exemplo parecido:</b> uma fita de 1,5 m cortada em pedaços de 30 cm. Primeiro: 1,5 m × 100 = 150 cm. Depois: 150 ÷ 30 = <b>5 pedaços</b>.</p>`,
+ `<p>Essa parece difícil, mas é a <b>regra de ouro</b>: antes de somar, tudo na <b>mesma unidade</b>. É como trocar notas por moedas antes de contar o dinheiro!</p><p>Leve cada distância até o <b>metro</b>:</p><ul><li><b>km ➜ m</b>: × 1 000.</li><li>O que já está em <b>metros</b> fica como está.</li><li><b>cm ➜ m</b>: ÷ 100.</li></ul><p>Só depois <b>some</b> as três.</p><p><b>Exemplo parecido:</b> 2 km + 300 m + 500 cm. Fica 2 000 m + 300 m + 5 m = <b>2 305 m</b>.</p>`,
+ `<p>Problema de 3 passos. Vamos organizar:</p><ol><li><b>Multiplique</b> para achar a massa de todos os livros juntos.</li><li><b>Transforme</b> gramas em quilogramas (÷ 1 000).</li><li><b>Some a caixa</b>. Muita gente esquece dela!</li></ol><p><b>Exemplo parecido:</b> caixa de 0,5 kg com 3 potes de 500 g. Potes: 3 × 500 = 1 500 g = 1,5 kg. Com a caixa: 1,5 + 0,5 = <b>2 kg</b>.</p>`,
+ `<p>Aqui cada fruta está numa unidade diferente: <b>kg</b>, <b>g</b> e <b>t</b>. Use o trenzinho do mil: <b>t ➜ kg ➜ g</b>.</p><p>O mais fácil é levar tudo para <b>kg</b>, que fica no meio:</p><ul><li><b>g ➜ kg</b>: ÷ 1 000.</li><li><b>t ➜ kg</b>: × 1 000.</li></ul><p>Depois some tudo em kg e, no final, passe para toneladas: <b>÷ 1 000</b>.</p><p><b>Exemplo parecido:</b> 100 kg + 200 000 g + 0,1 t. Fica 100 + 200 + 100 = 400 kg. Em toneladas: 400 ÷ 1 000 = <b>0,4 t</b>.</p>`,
+ `<p><b>Volume</b> é o espaço que uma coisa ocupa. O volume de um cubo é <b>aresta × aresta × aresta</b>.</p><p>Um cubo com aresta de 1 m tem volume 1 × 1 × 1 = <b>1 m³</b> (um metro cúbico).</p><p>Então, para saber quantas caixas cabem, é só ver quantos "1 m³" cabem no espaço total.</p><p><b>Exemplo parecido:</b> um depósito de 5 m³ guarda <b>5 caixas</b> de 1 m³.</p><p>Cuidado com a pegadinha: tem uma alternativa com número grande só para confundir!</p>`,
+ `<p>Cada tamanho de coisa combina com um tamanho de unidade:</p><ul><li><b>Bem pequeno</b> (uma colher, um frasquinho): <b>mL</b> ou <b>cm³</b>.</li><li><b>Médio</b> (garrafa, caixa de suco): <b>L</b>.</li><li><b>Grande</b> (piscina, caminhão-pipa): <b>m³</b>.</li></ul><p>E o <b>km³</b>? É gigantesco, do tamanho de um lago inteiro! Nunca serve para embalagens.</p><p><b>Estratégia:</b> elimine as alternativas absurdas. Se uma delas diz que algo pequeno se mede em m³ ou km³, pode riscar!</p>`,
+ `<p>Para saber quantas bolinhas cabem numa caixa, pense em <b>filas</b>:</p><ol><li>Quantas bolinhas cabem em <b>uma fila</b>? Divida a aresta da caixa pelo diâmetro da bolinha.</li><li>Depois é igual aos cubinhos: <b>fila × fila × camadas</b>.</li></ol><p><b>Exemplo parecido:</b> caixa de aresta 3 cm e bolinhas de 1 cm. Numa fila cabem 3 ÷ 1 = 3. No total: 3 × 3 × 3 = <b>27 bolinhas</b>.</p><p>Dica se aparecer divisão por 0,5: quantas metades cabem em 1 inteiro? Duas! Então em 2 inteiros cabem 4, em 3 inteiros cabem 6…</p>`,
+ `<p>O segredo é lembrar que <b>1 m = 100 cm</b>. Então, numa aresta de 1 m, cabem <b>100 cubinhos</b> de 1 cm em fila.</p><p>Se o cubinho for maior que 1 cm, <b>divida</b> a aresta (em cm) pelo tamanho do cubinho para saber quantos cabem em fila.</p><p>Depois é volume: <b>comprimento × largura × altura</b>.</p><p><b>Exemplo parecido (menor):</b> num cubo de aresta 10 cm cabem 10 × 10 × 10 = <b>1 000 cubinhos</b>.</p><p>Dica para multiplicar 100 × 100 × 100: é só juntar todos os zeros depois do 1.</p>`,
+ `<p>Duas coisas para lembrar:</p><ul><li>Cada cubinho de 1 cm³ guarda <b>1 mL</b>. Então o número de cubinhos é o número de mililitros.</li><li><b>1 L = 1 000 mL</b>. Para passar de mL para L, <b>divida por 1 000</b> (corte 3 zeros).</li></ul><p><b>Exemplo parecido:</b> 5 000 mL ÷ 1 000 = <b>5 L</b>.</p>`,
+ `<p>Bloco de cubinhos: conte <b>uma camada</b> (comprimento × largura) e multiplique pelo <b>número de camadas</b>.</p><p>E o que é um número "ao cubo", como <b>5³</b>? É 5 × 5 × 5, ou seja, uma base de 5 por 5 com <b>5 camadas</b>.</p><p><b>Exemplo parecido:</b> base de 2 por 2 com 3 camadas. Cada camada tem 4 cubinhos, então 4 × 3 = 12. Olha que legal: 2³ = 8 (seriam só 2 camadas), mais 1 camada de 4, dá 8 + 4 = 12.</p><p>Na questão, repare bem: o número de camadas é <b>igual</b> ou <b>diferente</b> do tamanho da base?</p>`,
+];
+/* A conta do exemplo de cada explicação, linha por linha */
+const TEACH_EX=[
+ '5 × 1 000 = 5 000 kg',
+ '250 ÷ 1 000 = 0,25 t',
+ '2 500 g ÷ 1 000 = 2,5 kg<br>3 + 2,5 = 5,5 kg',
+ '85 ÷ 1 000 = 0,085 t',
+ '0,005 kg × 1 000 = 5 g<br>5 g × 1 000 = 5 000 mg',
+ '1,5 m × 100 = 150 cm<br>150 ÷ 30 = 5 pedaços',
+ '2 km × 1 000 = 2 000 m<br>500 cm ÷ 100 = 5 m<br>2 000 + 300 + 5 = 2 305 m',
+ '3 × 500 = 1 500 g (os três potes)<br>1 500 g ÷ 1 000 = 1,5 kg<br>1,5 + 0,5 = 2 kg (com a caixa)',
+ '200 000 g ÷ 1 000 = 200 kg<br>0,1 t × 1 000 = 100 kg<br>100 + 200 + 100 = 400 kg<br>400 ÷ 1 000 = 0,4 t',
+ '1 × 1 × 1 = 1 m³ (volume de cada caixa)<br>5 ÷ 1 = 5 caixas',
+ null,
+ '3 ÷ 1 = 3 bolinhas em cada fila<br>3 × 3 = 9 bolinhas em cada camada<br>9 × 3 = 27 bolinhas',
+ '10 × 10 = 100 cubinhos em cada camada<br>100 × 10 = 1 000 cubinhos',
+ '5 000 ÷ 1 000 = 5 L',
+ '2 × 2 = 4 cubinhos em cada camada<br>4 × 3 = 12 cubinhos',
+];
+/* Para cada questão da lista, um gerador de exercícios parecidos */
+const SIMILAR=[['massa',0],['massa',1],['massa',5],['massa',1],['massa',4],['comp',4],['comp',5],['massa',6],['massa',7],['vol',8],['vol',9],['vol',5],['vol',7],['vol',3],['vol',6]];
+PROVA.forEach((q,i)=>{q.teach=TEACH[i];q.teachEx=TEACH_EX[i]});
+
+/* =========================================================
+   SIMULADO (questões novas, parecidas com as da prova)
+   ========================================================= */
+const SIM=[
+ {type:'mc',q:'Uma girafa tem massa de <b>1,2 t</b>. Quantos quilogramas são?',options:['12 kg','120 kg','1 200 kg','12 000 kg'],answer:2,explain:'1,2 × 1 000 = 1 200 kg'},
+ {type:'num',unit:'kg',q:'Transforme <b>3 500 g</b> em quilogramas.',answer:3.5,explain:'3 500 ÷ 1 000 = 3,5 kg'},
+ {type:'mc',q:'Um astronauta tem 70 kg de massa na Terra. Na Lua, a <b>massa</b> dele será:',options:['70 kg','6 vezes menor','6 vezes maior','zero'],answer:0,explain:'Massa não muda de lugar para lugar. Quem muda é o peso.'},
+ {type:'num',unit:'cm',q:'Quantos centímetros tem <b>2,5 m</b>?',answer:250,explain:'2,5 × 100 = 250 cm'},
+ {type:'num',unit:'pedaços',q:'Uma fita de <b>2 m</b> foi cortada em pedaços de <b>25 cm</b>. Quantos pedaços inteiros?',answer:8,explain:'2 m = 200 cm; 200 ÷ 25 = 8'},
+ {type:'num',unit:'m',q:'Quanto é <b>1,2 km + 300 m + 5 000 cm</b>, em metros?',answer:1550,explain:'1 200 + 300 + 50 = 1 550 m'},
+ {type:'num',unit:'mg',q:'Transforme <b>0,5 g</b> em miligramas.',answer:500,explain:'0,5 × 1 000 = 500 mg'},
+ {type:'num',unit:'kg',q:'Uma sacola vazia tem <b>0,2 kg</b>. Dentro há 4 pacotes de <b>450 g</b>. Massa total em kg?',answer:2,explain:'4 × 450 = 1 800 g = 1,8 kg; 1,8 + 0,2 = 2 kg'},
+ {type:'num',unit:'cubinhos',q:'Um bloco tem 5 cubinhos de comprimento, 4 de largura e 3 de altura. Quantos cubinhos?',answer:60,explain:'5 × 4 × 3 = 60'},
+ {type:'mc',q:'Numa caixa cúbica de aresta <b>6 cm</b>, quantas bolinhas de <b>2 cm</b> de diâmetro cabem?',options:['3','9','18','27'],answer:3,explain:'6 ÷ 2 = 3 por aresta; 3 × 3 × 3 = 27'},
+ {type:'num',unit:'mL',q:'Uma garrafa tem <b>1,5 L</b>. Quantos mL são?',answer:1500,explain:'1,5 × 1 000 = 1 500 mL'},
+ {type:'mc',q:'Qual unidade é mais adequada para a capacidade de uma <b>colher de xarope</b>?',options:['m³','L','mL','km'],answer:2,explain:'Quantidade bem pequena de líquido → mL'},
+];
+
+/* =========================================================
+   BANCO DE EXERCÍCIOS INFINITOS (números sorteados a cada vez)
+   ========================================================= */
+function mcq(q,right,wrongs,extra){const o=shuffle([right,...wrongs]);return Object.assign({type:'mc',q,options:o,answer:o.indexOf(right)},extra)}
+const BANK={
+massa:[
+ ()=>{const kg=pick([RI(2,19)*500,RI(11,95)*100]),x=kg/1000,c=pick(['Um dragão Rabo-Córneo Húngaro','Um trasgo montanhês bem grandão','O carro voador do Sr. Weasley cheio de malas','Um hipogrifo adulto','Uma aranha gigante da Floresta Proibida']);
+  return{q:`🐉 ${c} tem massa de <b>${fmt(x)} t</b>. Quantos <b>quilogramas</b> são?`,answer:kg,unit:'kg',rule:'t ➜ kg: multiplique por 1 000 (a vírgula anda 3 casas para a direita).',hint:`1 t = 1 000 kg. Faça ${fmt(x)} × 1 000.`,explain:`${fmt(x)} × 1 000 = <b>${fmt(kg)} kg</b>`}},
+ ()=>{const n=pick([RI(3,99)*10,RI(11,99),RI(101,180)*10]);
+  return{q:`🎃 Hagrid colheu <b>${fmt(n)} kg</b> de abóboras gigantes para o Dia das Bruxas. Quantas <b>toneladas</b> são?`,answer:n/1000,unit:'t',rule:'kg ➜ t: divida por 1 000 (a vírgula anda 3 casas para a esquerda).',hint:`Faça ${fmt(n)} ÷ 1 000. Se faltar casa, complete com zero na frente.`,explain:`${fmt(n)} ÷ 1 000 = <b>${fmt(n/1000)} t</b>`}},
+ ()=>{const n=pick([RI(3,99)*50,RI(11,99)*10,RI(10,19)*1000]),i=pick(['raiz de mandrágora','besouros secos','sapos de chocolate','pó de chifre de unicórnio','olhos de salamandra','penas de fênix']);
+  return{q:`🧪 O professor de Poções guardou <b>${fmt(n)} g</b> de ${i}. Quantos <b>quilogramas</b> são?`,answer:n/1000,unit:'kg',rule:'g ➜ kg: divida por 1 000.',hint:`A vírgula anda 3 casas para a esquerda: ${fmt(n)} ÷ 1 000.`,explain:`${fmt(n)} ÷ 1 000 = <b>${fmt(n/1000)} kg</b>`}},
+ ()=>{const g=pick([RI(1,59)*50,RI(1,9)*10,RI(11,49)*100]),x=g/1000;
+  return{q:`🧪 A receita da poção pede <b>${fmt(x)} kg</b> de ervas mágicas. Quantos <b>gramas</b> são?`,answer:g,unit:'g',rule:'kg ➜ g: multiplique por 1 000.',hint:`A vírgula anda 3 casas para a direita: ${fmt(x)} × 1 000.`,explain:`${fmt(x)} × 1 000 = <b>${fmt(g)} g</b>`}},
+ ()=>{const mg=RI(11,99)*pick([100,1000,10000]),g=mg/1000,x=mg/1e6;
+  return{q:`✨ Uma pitada de pó de fada tem <b>${fmt(x)} kg</b>. Quantos <b>miligramas</b> são?`,answer:mg,unit:'mg',rule:'kg ➜ g ➜ mg: são 2 vagões, cada um × 1 000.',hint:`Primeiro kg ➜ g: ${fmt(x)} × 1 000 = ${fmt(g)} g. Agora g ➜ mg: × 1 000 de novo.`,explain:`${fmt(x)} kg × 1 000 = ${fmt(g)} g<br>${fmt(g)} g × 1 000 = <b>${fmt(mg)} mg</b>`}},
+ ()=>{const a=RI(2,14),b=RI(3,37)*500,c=RI(1,9)+.5,t=clean(a+b/1000+c);
+  return{q:`📜 Para a Poção Polissuco, Hermione comprou: <b>${a} kg</b> de ervas, <b>${fmt(b)} g</b> de pó de chifre e <b>${fmt(c)} kg</b> de raízes. Qual a massa total em <b>quilogramas</b>?`,answer:t,unit:'kg',rule:'Antes de somar, tudo na MESMA unidade! (g ➜ kg: ÷ 1 000)',hint:`Só o pó está em gramas: ${fmt(b)} g ÷ 1 000 = ${fmt(b/1000)} kg. Agora some os três.`,explain:`${fmt(b)} g ÷ 1 000 = ${fmt(b/1000)} kg<br>${a} + ${fmt(b/1000)} + ${fmt(c)} = <b>${fmt(t)} kg</b>`}},
+ ()=>{const Cg=pick([200,300,400,500,600,800]),C=Cg/1000,n=RI(2,8),p=RI(3,18)*50,t=(Cg+n*p)/1000;
+  return{q:`🦉 A coruja Edwiges vai levar uma encomenda: uma caixa vazia de <b>${fmt(C)} kg</b> com <b>${n} livros de feitiços</b> de <b>${p} g</b> cada. Qual a massa total em <b>quilogramas</b>?`,answer:t,unit:'kg',rule:'Multiplique os livros, transforme g em kg (÷ 1 000) e não esqueça da caixa!',hint:`Livros: ${n} × ${p} = ${fmt(n*p)} g = ${fmt(n*p/1000)} kg. Falta somar a caixa.`,explain:`${n} × ${p} = ${fmt(n*p)} g (todos os livros)<br>${fmt(n*p)} g ÷ 1 000 = ${fmt(n*p/1000)} kg<br>${fmt(n*p/1000)} + ${fmt(C)} (caixa) = <b>${fmt(t)} kg</b>`}},
+ ()=>{const A=RI(8,90)*5,Bk=RI(3,60)*10,B=Bk*1000,Dk=RI(3,45)*10,D=Dk/1000,t=A+Bk+Dk;
+  return{q:`🍬 Na loja de doces dos bruxos há <b>${A} kg</b> de sapos de chocolate, <b>${fmt(B)} g</b> de feijõezinhos de todos os sabores e <b>${fmt(D)} t</b> de varinhas de alcaçuz. Qual a massa total em <b>quilogramas</b>?`,answer:t,unit:'kg',rule:'Trenzinho do mil: t ➜ kg ➜ g. g ➜ kg: ÷ 1 000. t ➜ kg: × 1 000.',hint:`${fmt(B)} g ÷ 1 000 = ${Bk} kg e ${fmt(D)} t × 1 000 = ${Dk} kg. Agora some tudo.`,explain:`${fmt(B)} g ÷ 1 000 = ${Bk} kg<br>${fmt(D)} t × 1 000 = ${Dk} kg<br>${A} + ${Bk} + ${Dk} = <b>${fmt(t)} kg</b>`}},
+ ()=>pick([
+  ()=>mcq('🌙 Harry tem massa de 50 kg. Se ele voasse de vassoura até a Lua, a <b>massa</b> dele seria:','50 kg, porque a massa não muda',['6 vezes menor','6 vezes maior','zero'],{rule:'Massa = quantidade de matéria (não muda). Peso = força da gravidade (muda).',hint:'Harry perde algum pedaço indo para a Lua?',explain:'A <b>massa não muda</b> de lugar para lugar. O que fica 6 vezes menor na Lua é o <b>peso</b>.'}),
+  ()=>mcq('🌙 O que muda quando um bruxo viaja da Terra para a Lua?','O peso (a força da gravidade)',['A massa','A quantidade de matéria','Nada muda'],{rule:'Massa = quantidade de matéria (não muda). Peso = força da gravidade (muda).',hint:'A gravidade da Lua é mais fraca. O que depende da gravidade?',explain:'O <b>peso</b> é a força da gravidade puxando a massa. Na Lua a gravidade é menor, então o peso é 6 vezes menor. A massa continua igual.'}),
+  ()=>mcq('⚖️ Para medir uma pitadinha de pó de mandrágora na aula de Poções, a melhor balança é a:','de precisão',['rodoviária','de plataforma','digital de açougue'],{rule:'Precisão: laboratórios e farmácias. Rodoviária: caminhões. Plataforma: aeroportos. Digital: mercados.',hint:'É uma quantidade minúscula, de laboratório.',explain:'Coisas levíssimas pedem a balança <b>de precisão</b>, usada em laboratórios e farmácias.'}),
+  ()=>mcq('🐉 Qual unidade é a melhor para a massa de um dragão adulto?','tonelada (t)',['miligrama (mg)','grama (g)','mililitro (mL)'],{rule:'Coisa muito pesada ➜ tonelada. Leve ➜ grama. Levíssima ➜ miligrama.',hint:'Dragão é muito pesado! E mL nem é unidade de massa.',explain:'Coisas muito pesadas se medem em <b>toneladas</b>. (mL mede líquido, não massa!)'}),
+ ])(),
+],
+comp:[
+ ()=>{const cm=pick([RI(12,99),RI(11,48)*10,RI(101,480)]),x=cm/100;
+  return{q:`🧹 A vassoura Nimbus 2000 de um jogador mede <b>${fmt(x)} m</b>. Quantos <b>centímetros</b> são?`,answer:cm,unit:'cm',rule:'m ➜ cm: multiplique por 100 (a vírgula anda 2 casas para a direita).',hint:`Faça ${fmt(x)} × 100.`,explain:`${fmt(x)} × 100 = <b>${fmt(cm)} cm</b>`}},
+ ()=>{const n=pick([RI(3,99)*5,RI(11,99),RI(21,300)*5]);
+  return{q:`🐍 Uma cobra gigante da Floresta Proibida mede <b>${fmt(n)} cm</b>. Quantos <b>metros</b> são?`,answer:n/100,unit:'m',rule:'cm ➜ m: divida por 100 (a vírgula anda 2 casas para a esquerda).',hint:`Faça ${fmt(n)} ÷ 100.`,explain:`${fmt(n)} ÷ 100 = <b>${fmt(n/100)} m</b>`}},
+ ()=>{const m=pick([RI(1,19)*100,RI(11,99)*50,RI(101,999)*10,RI(2,15)*1000]),x=m/1000;
+  return{q:`🚂 O Expresso de Hogwarts já andou <b>${fmt(x)} km</b>. Quantos <b>metros</b> são?`,answer:m,unit:'m',rule:'km ➜ m: multiplique por 1 000.',hint:`A vírgula anda 3 casas para a direita: ${fmt(x)} × 1 000.`,explain:`${fmt(x)} × 1 000 = <b>${fmt(m)} m</b>`}},
+ ()=>{const n=pick([RI(1,19)*100,RI(11,99)*50,RI(101,999)*10,RI(2,15)*1000]);
+  return{q:`🏰 Os alunos caminharam <b>${fmt(n)} m</b> do castelo até o vilarejo. Quantos <b>quilômetros</b> são?`,answer:n/1000,unit:'km',rule:'m ➜ km: divida por 1 000.',hint:`A vírgula anda 3 casas para a esquerda: ${fmt(n)} ÷ 1 000.`,explain:`${fmt(n)} ÷ 1 000 = <b>${fmt(n/1000)} km</b>`}},
+ ()=>{const p=pick([20,25,30,40,50,60]),n=RI(3,15),cm=p*n,X=cm/100;
+  return{q:`📜 Um rolo de pergaminho de <b>${fmt(X)} m</b> foi cortado em pedaços de <b>${p} cm</b> para os deveres de casa. Quantos pedaços inteiros deu?`,answer:n,unit:'pedaços',rule:'Mesma unidade primeiro (m ➜ cm: × 100). Depois divida o total pelo tamanho do pedaço.',hint:`${fmt(X)} m × 100 = ${fmt(cm)} cm. Agora ${fmt(cm)} ÷ ${p}.`,explain:`${fmt(X)} m × 100 = ${fmt(cm)} cm<br>${fmt(cm)} ÷ ${p} = <b>${n} pedaços</b>`}},
+ ()=>{const am=pick([RI(5,60)*100,RI(51,499)*10]),a=am/1000,b=RI(20,600)*10,cm=RI(5,900)*10,c=cm*100,t=am+b+cm;
+  return{q:`🏆 No Torneio Tribruxo, Harry percorreu três trechos: <b>${fmt(a)} km</b> de vassoura, <b>${fmt(b)} m</b> correndo e <b>${fmt(c)} cm</b> nadando. Qual a distância total em <b>metros</b>?`,answer:t,unit:'m',rule:'Leve tudo para metros: km ➜ m (× 1 000), cm ➜ m (÷ 100). Depois some.',hint:`${fmt(a)} km = ${fmt(am)} m; ${fmt(c)} cm = ${fmt(cm)} m. Agora some com os ${fmt(b)} m.`,explain:`${fmt(a)} km × 1 000 = ${fmt(am)} m<br>${fmt(b)} m já está em metros<br>${fmt(c)} cm ÷ 100 = ${fmt(cm)} m<br>Total: ${fmt(am)} + ${fmt(b)} + ${fmt(cm)} = <b>${fmt(t)} m</b>`}},
+ ()=>{const mm=RI(120,420),n=mm/10;
+  return{q:`🪄 A varinha de um bruxo mede <b>${fmt(n)} cm</b>. Quantos <b>milímetros</b> são?`,answer:mm,unit:'mm',rule:'cm ➜ mm: multiplique por 10 (1 cm = 10 mm).',hint:`Faça ${fmt(n)} × 10 (a vírgula anda 1 casa para a direita).`,explain:`${fmt(n)} × 10 = <b>${fmt(mm)} mm</b>`}},
+ ()=>{const n=pick([RI(15,99),RI(10,150)*5,RI(101,1500)]);
+  return{q:`🕷️ Uma aranha da Floresta Proibida tem patas de <b>${fmt(n)} mm</b>. Quantos <b>centímetros</b> são?`,answer:n/10,unit:'cm',rule:'mm ➜ cm: divida por 10.',hint:`Faça ${fmt(n)} ÷ 10 (a vírgula anda 1 casa para a esquerda).`,explain:`${fmt(n)} ÷ 10 = <b>${fmt(n/10)} cm</b>`}},
+ ()=>{const mm=pick([RI(1,19)*250,RI(2,90)*50]),x=mm/1000;
+  return{q:`🧹 O cabo de uma vassoura mede <b>${fmt(x)} m</b>. Quantos <b>milímetros</b> são?`,answer:mm,unit:'mm',rule:'m ➜ mm: multiplique por 1 000 (1 m = 1 000 mm).',hint:`Faça ${fmt(x)} × 1 000 (a vírgula anda 3 casas para a direita).`,explain:`${fmt(x)} × 1 000 = <b>${fmt(mm)} mm</b>`}},
+ ()=>{const am=pick([RI(2,12)*500,RI(2,60)*100]),a=am/1000,b=RI(2,95)*10,t=am+b;
+  return{q:`🦉 A coruja Edwiges voou <b>${fmt(a)} km</b> até a vila e depois mais <b>${b} m</b> até a torre. Quantos <b>metros</b> ela voou no total?`,answer:t,unit:'m',rule:'Antes de somar, tudo na MESMA unidade! (km ➜ m: × 1 000)',hint:`Troque o km por metros: ${fmt(a)} × 1 000 = ${fmt(am)} m. Agora some ${b} m.`,explain:`${fmt(a)} km × 1 000 = ${fmt(am)} m<br>${fmt(am)} + ${b} = <b>${fmt(t)} m</b>`}},
+ ()=>{const xc=RI(11,60)*10,x=xc/100,y=RI(1,38)*5,t=xc+y;
+  return{q:`🧹 No treino de voo, Rony subiu <b>${fmt(x)} m</b> e depois mais <b>${y} cm</b>. Qual a altura total em <b>centímetros</b>?`,answer:t,unit:'cm',rule:'Antes de somar, tudo na MESMA unidade! (m ➜ cm: × 100)',hint:`${fmt(x)} m × 100 = ${fmt(xc)} cm. Agora some ${y} cm.`,explain:`${fmt(x)} m × 100 = ${fmt(xc)} cm<br>${fmt(xc)} + ${y} = <b>${fmt(t)} cm</b>`}},
+],
+vol:[
+ ()=>{const c=RI(2,9),l=RI(2,6),a=RI(2,6);
+  return{q:`🧳 No vagão de bagagens, os baús dos alunos formam um bloco de <b>${c}</b> baús de comprimento, <b>${l}</b> de largura e <b>${a}</b> de altura. Quantos baús há no total?`,answer:c*l*a,unit:'baús',rule:'Volume = comprimento × largura × altura.',hint:`Uma camada tem ${c} × ${l} = ${c*l} baús. São ${a} camadas.`,explain:`${c} × ${l} = ${c*l} por camada<br>${c*l} × ${a} = <b>${c*l*a} baús</b>`}},
+ ()=>{const a=RI(2,9);
+  return{q:`🔮 Um cubo mágico tem aresta de <b>${a} cubinhos</b>. Quantos cubinhos ele tem no total?`,answer:a**3,unit:'cubinhos',rule:'Cubo: V = aresta × aresta × aresta = a³.',hint:`Faça ${a} × ${a} × ${a}. Comece por ${a} × ${a} = ${a*a}.`,explain:`${a} × ${a} × ${a} = ${a}³ = <b>${a**3} cubinhos</b>`}},
+ ()=>{const ml=pick([RI(1,19)*250,RI(1,99)*50,RI(11,99)*100]),x=ml/1000;
+  return{q:`🧪 O caldeirão de Neville tem <b>${fmt(x)} L</b> de poção. Quantos <b>mililitros</b> são?`,answer:ml,unit:'mL',rule:'L ➜ mL: multiplique por 1 000.',hint:`1 L = 1 000 mL. Faça ${fmt(x)} × 1 000.`,explain:`${fmt(x)} × 1 000 = <b>${fmt(ml)} mL</b>`}},
+ ()=>{const n=RI(3,12),p=pick([150,200,250,300,350,400,500]),t=n*p;
+  return{q:`🍺 Madame Rosmerta serviu <b>${n} canecas</b> de cerveja amanteigada de <b>${p} mL</b> cada. Quantos <b>litros</b> ela serviu?`,answer:t/1000,unit:'L',rule:'Multiplique para achar o total em mL. Depois mL ➜ L: divida por 1 000.',hint:`${n} × ${p} = ${fmt(t)} mL. Agora divida por 1 000.`,explain:`${n} × ${p} = ${fmt(t)} mL<br>${fmt(t)} ÷ 1 000 = <b>${fmt(t/1000)} L</b>`}},
+ ()=>{const l=pick([RI(1,15)*1000,RI(1,29)*500,RI(1,99)*100]),x=l/1000;
+  return{q:`🛁 A banheira dos monitores comporta <b>${fmt(x)} m³</b> de água. Quantos <b>litros</b> são?`,answer:l,unit:'L',rule:'1 m³ = 1 000 L. m³ ➜ L: multiplique por 1 000.',hint:`Faça ${fmt(x)} × 1 000.`,explain:`${fmt(x)} × 1 000 = <b>${fmt(l)} L</b>`}},
+ ()=>{const [A,d]=pick([[2,0.5],[4,1],[6,2],[3,1],[10,5],[6,1.5],[8,2],[3,0.5],[9,3],[12,3],[12,4],[10,2],[5,1],[9,1.5],[12,2],[8,1],[4,0.5],[6,1],[15,5],[20,5]]),k=A/d;
+  return{q:`🥇 Em uma caixa cúbica de aresta <b>${A} cm</b>, quantos pomos de ouro de <b>${fmt(d)} cm</b> de diâmetro cabem, no máximo?`,answer:k**3,unit:'pomos',rule:'Veja quantos cabem numa fila (aresta ÷ diâmetro). Depois: fila × fila × camadas.',hint:`Numa fila cabem ${A} ÷ ${fmt(d)} = ${k}. Agora faça ${k} × ${k} × ${k}.`,explain:`${A} ÷ ${fmt(d)} = ${k} pomos por fila<br>${k} × ${k} × ${k} = <b>${k**3} pomos</b>`}},
+ ()=>{const n=RI(2,9);
+  return{q:`🧱 Um elfo doméstico montou uma base quadrada de <b>${n} por ${n}</b> caixas e empilhou até ficar com <b>${n+1} camadas</b>. Quantas caixas ele usou?`,answer:n*n*(n+1),unit:'caixas',rule:'Conte uma camada (comprimento × largura) e multiplique pelo número de camadas.',hint:`Cada camada tem ${n} × ${n} = ${n*n} caixas. São ${n+1} camadas.`,explain:`${n*n} × ${n+1} = <b>${n*n*(n+1)} caixas</b><br>Outro jeito: ${n}³ = ${n**3} (seriam ${n} camadas) + 1 camada de ${n*n} = ${n**3} + ${n*n} = ${n*n*(n+1)}`}},
+ ()=>{const A=pick([2,3,4,5,6,8,10,20,30]);
+  return{q:`🧊 Um caldeirão em forma de cubo tem aresta de <b>${A} cm</b>. Cada cubinho de 1 cm³ guarda 1 mL. Quantos <b>mililitros</b> cabem nele?`,answer:A**3,unit:'mL',rule:'Volume do cubo = a × a × a. E 1 cm³ = 1 mL.',hint:`Faça ${A} × ${A} × ${A}. O resultado em cm³ é o mesmo número em mL.`,explain:`${A} × ${A} × ${A} = ${fmt(A**3)} cm³ = <b>${fmt(A**3)} mL</b>${A===10?' (que é exatamente 1 litro!)':''}`}},
+ ()=>{const x=RI(3,40);
+  return{q:`🚂 O vagão de carga do Expresso comporta <b>${x} m³</b>. Os baús são cubos com aresta de <b>1 m</b>. Quantos baús cabem?`,answer:x,unit:'baús',rule:'Cubo de aresta 1 m tem volume 1 × 1 × 1 = 1 m³.',hint:'Cada baú ocupa 1 m³. Quantos "1 m³" cabem no vagão?',explain:`Cada baú = 1 m³. Então cabem <b>${x} baús</b>.`}},
+ ()=>pick([
+  ()=>mcq('🧪 Qual a melhor unidade para a quantidade de poção em um <b>frasquinho</b>?','mL',['m³','km³','kg'],{rule:'Pequeno ➜ mL ou cm³. Médio ➜ L. Grande ➜ m³.',hint:'Frasquinho é pequeno. E kg mede massa!',explain:'Quantidade pequena de líquido ➜ <b>mL</b>.'}),
+  ()=>mcq('🌊 Qual a melhor unidade para a água do <b>Lago Negro</b> de Hogwarts?','m³',['mL','cm³','mg'],{rule:'Pequeno ➜ mL ou cm³. Médio ➜ L. Grande ➜ m³.',hint:'Um lago é enorme!',explain:'Volumes muito grandes ➜ <b>m³</b>.'}),
+  ()=>mcq('🍶 Qual a melhor unidade para um <b>caldeirão</b> cheio de suco de abóbora?','L',['km','km³','mg'],{rule:'Pequeno ➜ mL ou cm³. Médio ➜ L. Grande ➜ m³.',hint:'É parecido com uma panela grande ou um balde.',explain:'Tamanho médio de líquido ➜ <b>litro (L)</b>.'}),
+ ])(),
+]};
+/* Memória do que já apareceu (fica salva no aparelho), para não repetir a mesma questão com os mesmos números */
+const SEEN_KEY='enzo-matematica-vistos';
+let seen=[];try{seen=JSON.parse(localStorage.getItem(SEEN_KEY))||[]}catch(e){}
+function hsh(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
+function fresh(f){
+  let q,h;
+  for(let i=0;i<60;i++){q=f();h=hsh(q.q);if(!seen.includes(h))break}
+  seen.push(h);if(seen.length>4000)seen=seen.slice(-4000);
+  try{localStorage.setItem(SEEN_KEY,JSON.stringify(seen))}catch(e){}
+  return Object.assign({type:'num'},q);
+}
+let lastGen=null;
+function bankQ(topic){
+  const pool=topic==='mix'?[...BANK.massa,...BANK.comp,...BANK.vol]:BANK[topic];
+  let f;do{f=pick(pool)}while(f===lastGen&&pool.length>1);
+  lastGen=f;
+  return fresh(f);
+}
+function simSet(){
+  return ['massa','comp','vol'].flatMap(t=>shuffle(BANK[t]).slice(0,4).map(fresh));
+}
+
+/* =========================================================
+   DESAFIO RELÂMPAGO (gerador de perguntas)
+   ========================================================= */
+const PAIRS=[['kg','g',1000],['g','kg',.001],['g','mg',1000],['mg','g',.001],['t','kg',1000],['kg','t',.001],
+ ['km','m',1000],['m','km',.001],['m','cm',100],['cm','m',.01],['m','mm',1000],['cm','mm',10],['mm','cm',.1],
+ ['L','mL',1000],['mL','L',.001],['m³','L',1000]];
+function genQ(){
+  const r=Math.random();
+  if(r<.15){
+    const c=1+Math.floor(Math.random()*5),l=1+Math.floor(Math.random()*5),a=1+Math.floor(Math.random()*5),V=c*l*a;
+    const opts=shuffle([...new Set([V,c+l+a,c*l,V+c*l])]).slice(0,4);
+    for(let extra=V+1;opts.length<4;extra++){if(!opts.includes(extra))opts.push(extra)}
+    return {q:`🧊 Bloco de ${c} × ${l} × ${a} cubinhos. Quantos cubinhos?`,opts:opts.map(String),ans:String(V)};
+  }
+  if(r<.25){
+    const U=[['frasco de remédio','mL'],['caixa-d\'água','m³'],['garrafa de suco','L'],['piscina','m³'],['gota de colírio','mL'],['galão de água','L']];
+    const [o,u]=pick(U);
+    return {q:`📦 Melhor unidade para: <b>${o}</b>`,opts:shuffle(['mL','L','m³','km']),ans:u};
+  }
+  const [a,b,f]=pick(PAIRS);
+  const v=f<1?pick([RI(2,190)*50,RI(11,99)*10,RI(1,15)*1000]):pick([RI(1,30),RI(1,99)/10,RI(1,19)/4]);
+  const ans=clean(v*f);
+  const set=new Set([fmt(ans)]);
+  [10,.1,100,.01,1000].forEach(m=>{if(set.size<4)set.add(fmt(ans*m))});
+  return {q:`<b>${fmt(v)} ${a}</b> = ? <b>${b}</b>`,opts:shuffle([...set]).map(x=>x+' '+b),ans:fmt(ans)+' '+b};
+}
+
+/* =========================================================
+   TELAS
+   ========================================================= */
+let cleanup=null;
+function go(screen,arg){
+  if(cleanup){cleanup();cleanup=null}
+  stopSpeak();
+  window.scrollTo(0,0);
+  ({home,lesson,prova,desafio,simulado,cola,treino}[screen]||home)(arg);
+}
+
+function home(){
+  const keys=['massa','comp','vol'];
+  const provaOk=Object.values(state.ex).filter(v=>v==='ok').length;
+  const total=keys.filter(k=>state.done[k]).length+(provaOk>=PROVA.length?1:0)+(state.sim&&state.sim.best>=7?1:0);
+  const pct=Math.round(total/5*100);
+  const hour=new Date().getHours();
+  const hi=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
+  if(!state.house){
+    app.innerHTML=`<div class="card center"><div style="font-size:80px">🎩</div><h2>O Chapéu Seletor quer saber…</h2>
+      <p>${hi}, Enzo! Sua carta chegou: você foi aceito na <b>Escola de Magia da Matemática</b>! ✉️🦉<br>Para qual casa vão os seus pontos?</p>
+      <div class="grid">${Object.keys(HOUSES).map(k=>`<button class="mission" style="background:${HOUSES[k].c};min-height:110px;text-align:center" onclick="setHouse('${k}')"><div class="emo">${HOUSES[k].e}</div><b>${HOUSES[k].n}</b></button>`).join('')}</div></div>`;
+    return;
+  }
+  const H=HOUSES[state.house];
+  app.innerHTML=`
+  <div class="card hello"><div class="mascot">🦉</div>
+   <div class="bubble"><b style="font-size:22px">${hi}, Enzo da ${H.n}! ${H.e}</b><br>
+    Eu sou o <b>Professor Coruja</b> e vou te ajudar a <b>arrasar na recuperação</b>! A matéria é: <b>medidas de massa, comprimento e volume</b>.
+    Faça as aulas na ordem: primeiro aprende, depois treina, depois faz o exame. Cada acerto dá <b>pontos para a ${H.n}</b>! ⚡
+    <br><button class="btn ghost" style="font-size:14px;padding:4px 12px;margin-top:8px" onclick="setHouse(null)">🎩 Trocar de casa</button>
+    <button class="btn ghost" style="font-size:14px;padding:4px 12px;margin-top:8px" onclick="resetAll()">🗑️ Começar do zero</button></div></div>
+  <div class="card"><b>Seu progresso: ${pct}%</b><div class="bar" style="margin-top:8px"><div style="width:${pct}%"></div></div></div>
+  <div class="grid">
+   ${keys.map((k,i)=>`<button class="mission" style="background:${LESSONS[k].color}" onclick="go('lesson','${k}')">
+     ${state.done[k]?'<span class="done">✅</span>':''}<div class="emo">${LESSONS[k].emoji}</div><b>${LESSONS[k].title}</b><span>${LESSONS[k].desc}</span></button>`).join('')}
+   <button class="mission" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="go('prova')">
+     ${provaOk>=PROVA.length?'<span class="done">✅</span>':''}<div class="emo">📜</div><b>4. Lista da Professora (cai na prova!)</b><span>As ${PROVA.length} questões da revisão, com explicação antes e passo a passo (${provaOk}/${PROVA.length} feitas)</span></button>
+   <button class="mission" style="background:linear-gradient(135deg,#7c3aed,#db2777)" onclick="go('treino')">
+     <div class="emo">🚪</div><b>Sala Precisa: treino sem fim</b><span>Exercícios de bruxo que nunca acabam, sempre com números novos (${state.treino||0} feitos)</span></button>
+   <button class="mission" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" onclick="go('desafio')">
+     <div class="emo">⚡</div><b>Duelo Relâmpago</b><span>60 segundos de conversões! Recorde: ${state.record} pontos</span></button>
+   <button class="mission" style="background:linear-gradient(135deg,#0ea5e9,#10b981)" onclick="go('simulado')">
+     ${state.sim&&state.sim.best>=7?'<span class="done">✅</span>':''}<div class="emo">🏆</div><b>5. Exame Final dos N.O.M.s</b><span>Prova de verdade, sem dicas, com questões novas a cada vez. Melhor nota: ${state.sim?fmt(state.sim.best):'—'}</span></button>
+   <button class="mission" style="background:linear-gradient(135deg,#64748b,#334155)" onclick="go('cola')">
+     <div class="emo">📋</div><b>Resumão (pode imprimir)</b><span>Tudo o que cai na prova numa página só</span></button>
+  </div>
+  <div class="card" style="margin-top:18px"><b>🏅 Suas medalhas</b><br>
+   ${[['massa','⚖️','Mestre da Massa'],['comp','📏','Rei da Régua'],['vol','🧊','Construtor de Cubos'],['prova','📝','Lista Completa'],['sim','🏆','Pronto pra Prova'],['raio','⚡','Raio (10+ no desafio)']].map(([k,e,n])=>{
+     const ok=k==='prova'?provaOk>=PROVA.length:k==='sim'?(state.sim&&state.sim.best>=7):k==='raio'?state.record>=10:state.done[k];
+     return `<span class="badge ${ok?'':'locked'}"><span class="e">${e}</span>${n}</span>`}).join('')}
+   <div class="stepcount" style="margin-top:8px">⭐ Ganhe pontos para a sua casa: 10 pontos acertando de primeira, 5 na segunda tentativa. A cada 150 pontos você passa de ano em Hogwarts!</div>
+  </div>`;
+}
+
+function lesson(key){
+  const L=LESSONS[key];let i=0;const done=L.steps.map(s=>!s.q&&!s.drill);
+  function render(){
+    const s=L.steps[i];
+    app.innerHTML=`<div class="card"><div class="stepcount">${L.emoji} ${L.title} — parte ${i+1} de ${L.steps.length}</div>
+      <div class="bar" style="margin:8px 0 16px"><div style="width:${(i+1)/L.steps.length*100}%"></div></div>
+      <div id="slide"></div>
+      <div class="nav"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>⬅ Voltar</button>
+       <div class="dots">${L.steps.map((_,k)=>`<span class="dot ${k===i?'on':done[k]&&L.steps[k].q?'ok':''}"></span>`).join('')}</div>
+       <button class="btn" id="next">${i===L.steps.length-1?'Concluir 🎉':'Próximo ➡'}</button></div></div>`;
+    const slide=document.getElementById('slide'),next=document.getElementById('next');
+    if(s.q){
+      next.disabled=!done[i];
+      renderQuestion(slide,s.q,{onDone:()=>{done[i]=true;next.disabled=false;
+        document.querySelectorAll('.dot')[i].classList.add('ok')}});
+    }else if(s.drill){
+      next.disabled=!done[i];let k=0;const D=s.drill;
+      const run=()=>{
+        const q=fresh(BANK[D.topic][D.idx[k%D.idx.length]]);q.tag=`Treino ${k+1} de ${D.n}`;
+        slide.innerHTML=`<h2>💪 ${D.title}</h2><p class="stepcount">São ${D.n} exercícios, um de cada vez. Se errar, o professor mostra a conta passo a passo.</p>
+          ${q.rule?`<div class="box b-yellow" style="margin-bottom:12px">📜 <b>Lembrete do feitiço:</b> ${q.rule}</div>`:''}<div id="dq"></div><div id="dn" class="center" style="margin-top:14px"></div>`;
+        renderQuestion(slide.querySelector('#dq'),q,{onDone:()=>{
+          k++;const dn=slide.querySelector('#dn');
+          if(k<D.n){const b=document.createElement('button');b.className='btn green';b.textContent=`Próximo exercício do treino (${k+1} de ${D.n}) ➡`;b.onclick=run;dn.appendChild(b)}
+          else{done[i]=true;next.disabled=false;dn.innerHTML='<b>🎉 Treino completo! Pode seguir em frente.</b> ';
+            const b=document.createElement('button');b.className='btn ghost';b.textContent='🔁 Quero treinar mais';b.onclick=()=>{k=0;run()};dn.appendChild(b)}
+        }});
+        autoSpeak((q.rule?'Lembrete. '+plain(q.rule)+'\n':'')+questionSpeech(q));
+      };
+      run();
+    }else{
+      slide.innerHTML=s.html;s.init&&s.init(slide);
+      (s.ex||[]).forEach(e=>stepper(slide,e.lines,{title:e.title,all:e.all}));
+      const b=document.createElement('button');b.className='btn ghost';b.style.cssText='margin-top:14px;font-size:16px';b.textContent='🙋 Tenho uma dúvida';
+      const topic=plain((s.html.match(/<h2>([\s\S]*?)<\/h2>/)||[,L.title])[1]);
+      b.onclick=()=>askDoubt('Oi! Sou o Enzo e estou estudando para a recuperação de matemática. Estou na parte "'+topic+'" ('+L.title+') e não entendi direito.\n\nMe explique de um jeito fácil, com exemplos.\n\nMinha dúvida é: ');
+      const row=document.createElement('div');row.style.marginTop='14px';b.style.marginTop='0';
+      row.appendChild(speakButtons('Ouvir a explicação',()=>plain(s.html)));row.appendChild(b);
+      slide.appendChild(row);
+    }
+    if(s.q) autoSpeak(questionSpeech(s.q)); else if(s.html) autoSpeak(plain(s.html));
+    document.getElementById('prev').onclick=()=>{i--;render()};
+    next.onclick=()=>{
+      if(i<L.steps.length-1){i++;render();window.scrollTo(0,0)}
+      else{
+        const first=!state.done[key];state.done[key]=true;if(first)state.xp+=30;save();confetti(80);beep(true);
+        app.innerHTML=`<div class="card center"><div style="font-size:80px">🏅</div><h2>Missão concluída, Enzo!</h2>
+          <p>${first?'Você ganhou <b>+30 XP</b> e uma medalha nova! ':''}Você está cada vez mais preparado. 💪</p>
+          <button class="btn ghost" onclick="go('lesson','${key}')">🔁 Rever</button> <button class="btn green" onclick="go('home')">🏠 Voltar às missões</button></div>`;
+      }
+    };
+  }
+  render();
+}
+
+function prova(start){
+  let i=start||0;
+  function render(){
+    app.innerHTML=`<div class="card"><h2>📝 Exercícios da lista de revisão</h2>
+      <p class="stepcount">Estas são as questões da revisão da professora. Errou? Calma: aparece uma dica e depois o passo a passo. 🟩 = acertou &nbsp; 🟨 = precisou de ajuda</p>
+      <div class="exlist">${PROVA.map((_,k)=>`<button class="exbtn ${k===i?'cur':''} ${state.ex[k]||''}" data-k="${k}">${k+1}</button>`).join('')}</div>
+      <div id="qbox"></div>
+      <div class="nav" style="flex-wrap:wrap"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>⬅ Anterior</button>
+       <button class="btn ghost" id="again">🔁 Tentar de novo</button>
+       <button class="btn pink" id="similar">➕ Mais um parecido</button>
+       <button class="btn" id="next">${i===PROVA.length-1?'🏠 Terminar':'Próxima ➡'}</button></div></div>`;
+    document.querySelectorAll('.exbtn').forEach(b=>b.onclick=()=>{i=+b.dataset.k;render()});
+    const qbox=document.getElementById('qbox'),Q=PROVA[i];
+    qbox.innerHTML=`<div class="box b-purple"><div class="hello" style="gap:12px"><div style="font-size:44px">🦉</div>
+        <div><b style="font-size:20px">Antes do exercício ${i+1}, o Professor Coruja explica:</b></div></div>
+        <div class="teachtxt">${Q.teach}</div><div class="teachex"></div><div class="teachbtns" style="margin-top:10px"></div></div>
+      <div id="qinner" style="display:none;margin-top:18px"></div>`;
+    const tb=qbox.querySelector('.teachbtns'),qin=document.getElementById('qinner');
+    if(Q.teachEx) stepper(qbox.querySelector('.teachex'),Q.teachEx.split('<br>'),{title:'🧮 A conta do exemplo, passo a passo (clique para ver cada passo)'});
+    tb.appendChild(speakButtons('Ouvir a explicação',()=>plain(Q.teach)));
+    const show=document.createElement('button');show.className='btn green';show.textContent='Entendi! Vamos ao exercício ➡';
+    show.onclick=()=>{qin.style.display='';show.remove();autoSpeak(questionSpeech(Q));qin.scrollIntoView({behavior:'smooth',block:'start'});
+      const inp=qin.querySelector('input');inp&&inp.focus({preventScroll:true})};
+    tb.appendChild(show);
+    autoSpeak('Antes do exercício '+(i+1)+'. '+plain(Q.teach));
+    renderQuestion(qin,Q,{onDone:(ok,tries)=>{
+      const r=ok&&tries===1?'ok':'bad';
+      if(state.ex[i]!=='ok')state.ex[i]=r;save();
+      document.querySelector(`.exbtn[data-k="${i}"]`).className='exbtn cur '+state.ex[i];
+      if(Object.values(state.ex).filter(v=>v==='ok').length===PROVA.length){confetti(100)}
+    }});
+    document.getElementById('prev').onclick=()=>{i--;render()};
+    document.getElementById('again').onclick=()=>render();
+    let simN=0;
+    document.getElementById('similar').onclick=()=>{
+      const [t,k]=SIMILAR[i],q=fresh(BANK[t][k]);simN++;q.tag='Parecido com a questão '+(i+1)+' • nº '+simN;
+      qbox.innerHTML=`${q.rule?`<div class="box b-yellow" style="margin-bottom:12px">📜 <b>Lembrete do feitiço:</b> ${q.rule}</div>`:''}<div id="simq"></div>`;
+      renderQuestion(qbox.querySelector('#simq'),q,{});
+      autoSpeak((q.rule?'Lembrete. '+plain(q.rule)+'\n':'')+questionSpeech(q));
+      qbox.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    document.getElementById('next').onclick=()=>{if(i<PROVA.length-1){i++;render();window.scrollTo(0,0)}else go('home')};
+  }
+  render();
+}
+
+function desafio(){
+  app.innerHTML=`<div class="card center"><div style="font-size:70px">⚡</div><h2>Desafio Relâmpago</h2>
+   <p>Você tem <b>60 segundos</b> para acertar o máximo de conversões!<br>Acertos seguidos dão <b>bônus de combo</b> 🔥</p>
+   <p>Seu recorde: <b>${state.record}</b></p><button class="btn pink" id="start" style="font-size:24px">COMEÇAR!</button></div>`;
+  document.getElementById('start').onclick=run;
+  function run(){
+    let t=60,score=0,combo=0,q,lock=false;
+    app.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="stepcount">TEMPO</div><div class="timer" id="t">60</div></div>
+      <div class="center" id="combo" style="font-size:22px;font-weight:800"></div>
+      <div style="text-align:right"><div class="stepcount">PONTOS</div><div class="score" id="s">0</div></div></div>
+      <div class="qtext center" id="q" style="font-size:28px;margin:20px 0"></div><div class="two" id="o"></div></div>`;
+    const T=document.getElementById('t'),S=document.getElementById('s'),Q=document.getElementById('q'),O=document.getElementById('o'),C=document.getElementById('combo');
+    function next(){
+      q=genQ();lock=false;Q.innerHTML=q.q;O.innerHTML='';
+      q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.style.textAlign='center';b.innerHTML=o;
+        b.onclick=()=>{if(lock)return;lock=true;
+          if(o===q.ans){combo++;score+=combo>=3?2:1;b.classList.add('right');beep(true);if(combo>=3&&combo%3===0)confetti(20)}
+          else{combo=0;b.classList.add('wrong');beep(false);[...O.children].find(x=>x.innerHTML===q.ans)?.classList.add('right')}
+          S.textContent=score;C.textContent=combo>=3?`🔥 COMBO x${combo} (vale 2!)`:combo>0?`✨ ${combo} seguidos`:'';
+          setTimeout(next,o===q.ans?450:1400)};
+        O.appendChild(b)});
+    }
+    next();
+    const iv=setInterval(()=>{t--;T.textContent=t;if(t<=0){clearInterval(iv);end()}},1000);
+    cleanup=()=>clearInterval(iv);
+    function end(){
+      cleanup=null;
+      const rec=score>state.record;if(rec){state.record=score}
+      state.xp+=score*2;save();if(rec)confetti(100);
+      app.innerHTML=`<div class="card center"><div style="font-size:70px">${rec?'🏆':'⏰'}</div><h2>${rec?'NOVO RECORDE!':'Tempo esgotado!'}</h2>
+       <div class="score">${score} pontos</div><p>+${score*2} XP</p><p>Recorde: <b>${state.record}</b></p>
+       <button class="btn pink" onclick="go('desafio')">🔁 Jogar de novo</button> <button class="btn ghost" onclick="go('home')">🏠 Início</button></div>`;
+    }
+  }
+}
+
+function treino(topic){
+  const T={massa:['🧪','Poções (massa)'],comp:['🧹','Voo (comprimento)'],vol:['🔮','Feitiços (volume)'],mix:['🎩','Tudo misturado']};
+  if(!topic){
+    app.innerHTML=`<div class="card center"><div style="font-size:70px">🚪</div><h2>Sala Precisa: treino sem fim</h2>
+      <p>Aqui os exercícios <b>nunca acabam</b>: cada vez aparecem números novos! Escolha o que quer treinar:</p>
+      <div class="grid">${Object.keys(T).map(k=>`<button class="btn ${k==='mix'?'pink':''}" style="font-size:20px;padding:18px" onclick="go('treino','${k}')">${T[k][0]} ${T[k][1]}</button>`).join('')}</div>
+      <p class="stepcount">Exercícios já feitos na Sala Precisa: <b>${state.treino||0}</b></p></div>`;
+    return;
+  }
+  let hits=0,total=0,streak=0;
+  function next(){
+    const q=bankQ(topic);q.tag=T[topic][0]+' '+T[topic][1];
+    app.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800">
+        <span>🚪 Sala Precisa</span><span id="tscore">✅ ${hits} de ${total} &nbsp; 🔥 sequência: ${streak}</span></div>
+      ${q.rule?`<div class="box b-yellow" style="margin:12px 0">📜 <b>Lembrete do feitiço:</b> ${q.rule}</div>`:''}
+      <div id="qbox"></div>
+      <div class="nav"><button class="btn ghost" onclick="go('treino')">⬅ Trocar de tema</button><button class="btn" id="next">Outro exercício ➡</button></div></div>`;
+    renderQuestion(document.getElementById('qbox'),q,{onDone:(ok,tries)=>{
+      total++;if(ok)hits++;streak=ok&&tries===1?streak+1:0;state.treino=(state.treino||0)+1;save();
+      document.getElementById('tscore').innerHTML=`✅ ${hits} de ${total} &nbsp; 🔥 sequência: ${streak}`;
+      if(streak>0&&streak%5===0)confetti(80);
+    }});
+    document.getElementById('next').onclick=()=>{next();window.scrollTo(0,0)};
+    autoSpeak((q.rule?'Lembrete. '+plain(q.rule)+'\n':'')+questionSpeech(q));
+  }
+  next();
+}
+
+function simulado(){
+  const SIM=simSet();
+  app.innerHTML=`<div class="card center"><div style="font-size:70px">🏆</div><h2>Exame Final dos N.O.M.s</h2>
+   <p>N.O.M. quer dizer <b>Níveis Ordinários em Magia</b>: é a prova dos bruxos! São <b>${SIM.length} questões novas</b> a cada tentativa, parecidas com as da prova.<br>Aqui é como na prova de verdade: <b>sem dicas</b> e só uma tentativa. 😉</p>
+   <div class="tip" style="text-align:left">Tenha papel e lápis do lado para fazer as contas, igual na prova!</div>
+   <button class="btn green" id="go" style="font-size:22px">Começar simulado</button></div>`;
+  document.getElementById('go').onclick=()=>{
+    let i=0;const res=[];
+    function render(){
+      app.innerHTML=`<div class="card"><div class="stepcount">Questão ${i+1} de ${SIM.length}</div>
+        <div class="bar" style="margin:8px 0 16px"><div style="width:${(i)/SIM.length*100}%"></div></div>
+        <div id="qbox"></div><div class="nav"><span></span><button class="btn" id="next" disabled>${i===SIM.length-1?'Ver minha nota 🎯':'Próxima ➡'}</button></div></div>`;
+      const next=document.getElementById('next');
+      renderQuestion(document.getElementById('qbox'),SIM[i],{practice:false,onDone:ok=>{res[i]=ok;next.disabled=false}});
+      next.onclick=()=>{if(i<SIM.length-1){i++;render()}else finish()};
+    }
+    function finish(){
+      const hits=res.filter(Boolean).length,nota=Math.round(hits/SIM.length*100)/10;
+      state.sim=state.sim||{best:0};state.sim.best=Math.max(state.sim.best,nota);state.xp+=hits*5;save();
+      if(nota>=7){confetti(120);beep(true)}
+      const msg=nota>=9?'INCRÍVEL! Você está prontíssimo! 🌟':nota>=7?'Muito bem! Você está pronto para a prova! 💪':nota>=5?'Está quase lá! Revise as que errou e tente de novo. 📚':'Calma, faz parte! Refaça as missões e tente de novo. Você consegue! 🦉';
+      app.innerHTML=`<div class="card center"><div style="font-size:70px">${nota>=7?'🏆':'📚'}</div><h2>Sua nota: ${fmt(nota)}</h2>
+        <p>${hits} de ${SIM.length} acertos • +${hits*5} XP</p><p class="big" style="font-size:22px">${msg}</p></div>
+        <div class="card"><h3>📖 Correção</h3>${SIM.map((q,k)=>`<div class="fb ${res[k]?'ok':'no'}">${res[k]?'✅':'❌'} <b>${k+1}.</b> ${q.q.replace(/<table[\s\S]*?<\/table>/,'')}<br>
+          <b>Resposta:</b> ${q.type==='mc'?q.options[q.answer]:fmt(q.answer)+' '+(q.unit||'')} — <i>${q.explain}</i></div>`).join('')}
+        <div class="nav"><button class="btn green" onclick="go('simulado')">🔁 Refazer</button><button class="btn ghost" onclick="go('home')">🏠 Início</button></div></div>`;
+    }
+    render();
+  };
+}
+
+function cola(){
+  app.innerHTML=`<div class="card cola"><div class="nav noprint" style="margin-top:0"><h2>📋 Resumão para a prova</h2><button class="btn" onclick="window.print()">🖨️ Imprimir</button></div>
+   <h3>⚖️ Massa x Peso</h3><ul><li><b>Massa</b> = quantidade de matéria. <b>Não muda</b> (igual na Terra e na Lua).</li><li><b>Peso</b> = força da gravidade. <b>Muda</b> (na Lua é 6 vezes menor).</li>
+   <li>Balanças: <b>digital</b> (mercado), <b>plataforma</b> (aeroporto), <b>rodoviária</b> (caminhões), <b>precisão</b> (laboratório).</li></ul>
+   <h3>🚂 Trenzinho do mil (massa)</h3><div class="box b-blue center" style="font-size:20px"><b>t ➜ kg ➜ g ➜ mg</b> &nbsp; (cada vagão: ×1 000 indo pra direita, ÷1 000 voltando)</div>
+   <ul><li>1 t = 1 000 kg &nbsp;•&nbsp; 1 kg = 1 000 g &nbsp;•&nbsp; 1 g = 1 000 mg</li></ul>
+   <h3>📏 Comprimento (km, m, cm e mm)</h3><div class="box b-yellow center" style="font-size:20px"><b>km ➜ m ➜ cm ➜ mm</b></div>
+   <ul><li><b>1 km = 1 000 m</b> &nbsp;•&nbsp; <b>1 m = 100 cm</b> &nbsp;•&nbsp; <b>1 m = 1 000 mm</b> &nbsp;•&nbsp; <b>1 cm = 10 mm</b></li>
+   <li><b>cm ➜ mm: × 10</b> &nbsp;|&nbsp; <b>mm ➜ cm: ÷ 10</b></li><li><b>km ➜ m: × 1 000</b> &nbsp;|&nbsp; <b>m ➜ km: ÷ 1 000</b></li>
+   <li><b>m ➜ cm: × 100</b> &nbsp;|&nbsp; <b>cm ➜ m: ÷ 100</b></li></ul>
+   <h3>✨ Truque da vírgula</h3><ul><li>× 10, 100, 1 000 → vírgula anda 1, 2, 3 casas para a <b>direita</b> (completa com zeros).</li><li>÷ 10, 100, 1 000 → vírgula anda 1, 2, 3 casas para a <b>esquerda</b>.</li>
+   <li>⚠️ Para <b>somar</b> medidas, coloque tudo na <b>mesma unidade</b> antes!</li></ul>
+   <h3>🧊 Volume</h3><ul><li><b>V = comprimento × largura × altura</b> (cubinhos de uma camada × nº de camadas)</li><li>Cubo: <b>V = a × a × a = a³</b> (2³ = 8, 3³ = 27, 4³ = 64, 6³ = 216)</li>
+   <li><b>1 m³ = 1 000 L</b> &nbsp;•&nbsp; <b>1 L = 1 000 mL</b> &nbsp;•&nbsp; <b>1 cm³ = 1 mL</b> &nbsp;•&nbsp; 1 dm³ = 1 L</li>
+   <li>Pequeno (remédio) → <b>mL / cm³</b> &nbsp;•&nbsp; Médio (leite) → <b>L</b> &nbsp;•&nbsp; Grande (caixa-d'água, caminhão) → <b>m³</b></li>
+   <li>Bolinhas numa caixa: quantas cabem numa aresta (aresta ÷ diâmetro) e depois eleva ao cubo.</li></ul>
+   <h3>🎯 Na hora da prova</h3><ol><li>Leia com calma e <b>circule as unidades</b> (kg, g, m, cm…).</li><li>Se as unidades forem diferentes, <b>converta primeiro</b>.</li><li>Faça a conta e <b>confira se faz sentido</b> (baleia não pode ter 2 kg! 🐋).</li></ol>
+   <p class="center noprint"><button class="btn ghost" onclick="go('home')">🏠 Voltar</button></p></div>`;
+}
+
+hud();go('home');
+</script>
+</body>
+</html>
