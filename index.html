@@ -48,7 +48,8 @@
   @media(max-width:640px){.two{grid-template-columns:1fr}
     header{position:static;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}
     header h1{font-size:17px;white-space:normal;text-align:center}
-    .hud{margin-left:0;justify-content:center;gap:6px;font-size:13px}}
+    .hud{margin-left:0;justify-content:center;gap:6px;font-size:13px}
+    .nav .btn{padding:10px 12px;font-size:16px}}
   .box{border-radius:16px;padding:14px 16px}
   .b-blue{background:#e0ecff} .b-pink{background:#fde4f1} .b-yellow{background:#fff4cc} .b-green{background:#d9f7ea} .b-purple{background:#ede5ff}
   .tip{background:#fff4cc;border-left:6px solid var(--orange);padding:12px 16px;border-radius:12px;margin:12px 0}
@@ -132,6 +133,28 @@
   .cola h3{margin:.6em 0 .3em}
   .cola li{margin:4px 0}
   .stepcount{color:var(--muted);font-weight:700;font-size:15px}
+  /* quadro encantado */
+  .qgoal{background:linear-gradient(135deg,#2b1055,#7b2d3b);color:#fff;border-radius:16px;padding:12px 16px;text-align:center;font-size:19px;margin:10px 0}
+  .qgoal b{color:#ffd76a;font-size:26px;white-space:nowrap} .qgoal small{display:block;opacity:.9;font-size:14px}
+  .qgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) 30px;gap:8px;max-width:calc(var(--n)*112px + 40px);margin:14px auto}
+  .qc{aspect-ratio:1.3/1;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:14px;background:#fff;border:3px solid #e2d6bd;font-weight:800;font-size:clamp(13px,3.7vw,19px);padding:2px;line-height:1.15;font-family:inherit;color:var(--ink);transition:transform .15s,box-shadow .15s}
+  .qc.hole{background:repeating-linear-gradient(45deg,#f3ecff,#f3ecff 8px,#e9defc 8px,#e9defc 16px);border:3px dashed #a78bfa;color:#7c3aed;cursor:pointer;font-size:24px}
+  .qc.put{background:#fff7d6;border:3px solid var(--orange);cursor:pointer}
+  .qc.good{background:#d9f7ea;border-color:var(--green)}
+  .qc.sel{box-shadow:0 0 0 4px rgba(124,58,237,.5);transform:scale(1.05)}
+  .qc.hl{box-shadow:0 0 0 4px rgba(245,158,11,.75)}
+  .qc.bad{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .qb{display:flex;align-items:center;justify-content:center;font-size:19px}
+  .qbank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0 4px}
+  .qt{border:0;border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#6d28d9,#db2777);box-shadow:0 4px 0 rgba(0,0,0,.2);white-space:nowrap}
+  .qt:active{transform:translateY(3px);box-shadow:none}
+  .qt.used{visibility:hidden}
+  .qlevel{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:3px solid #e2d6bd;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;font-family:inherit;font-size:17px;cursor:pointer;color:var(--ink)}
+  .qlevel.lock{opacity:.55;cursor:not-allowed}
+  .qlevel .e{font-size:28px} .qlevel small{display:block;color:var(--muted)} .qlevel .r{margin-left:auto;font-weight:800;white-space:nowrap}
+  .qstars{font-size:44px;letter-spacing:6px}
+  .qtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800}
   @media print{header,.noprint{display:none!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
@@ -930,7 +953,7 @@ function go(screen,arg){
   if(cleanup){cleanup();cleanup=null}
   stopSpeak();
   window.scrollTo(0,0);
-  ({home,lesson,prova,desafio,simulado,cola,treino}[screen]||home)(arg);
+  ({home,lesson,prova,desafio,simulado,cola,treino,quadro}[screen]||home)(arg);
 }
 
 function home(){
@@ -956,6 +979,8 @@ function home(){
     <button class="btn ghost" style="font-size:14px;padding:4px 12px;margin-top:8px" onclick="resetAll()">🗑️ Começar do zero</button></div></div>
   <div class="card"><b>Seu progresso: ${pct}%</b><div class="bar" style="margin-top:8px"><div style="width:${pct}%"></div></div></div>
   <div class="grid">
+   <button class="mission" style="background:linear-gradient(135deg,#2b1055,#7c3aed);outline:4px solid #ffd76a" onclick="go('quadro')">
+     <span class="done">🆕</span><div class="emo">🔮</div><b>Quadro Encantado</b><span>Jogo de raciocínio: faça cada linha e coluna dar a mesma soma. Tem níveis, segredos e desafio do dia! (${(state.qe&&state.qe.solved)||0} resolvidos)</span></button>
    ${keys.map((k,i)=>`<button class="mission" style="background:${LESSONS[k].color}" onclick="go('lesson','${k}')">
      ${state.done[k]?'<span class="done">✅</span>':''}<div class="emo">${LESSONS[k].emoji}</div><b>${LESSONS[k].title}</b><span>${LESSONS[k].desc}</span></button>`).join('')}
    <button class="mission" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="go('prova')">
@@ -970,8 +995,8 @@ function home(){
      <div class="emo">📋</div><b>Resumão (pode imprimir)</b><span>Tudo o que cai na prova numa página só</span></button>
   </div>
   <div class="card" style="margin-top:18px"><b>🏅 Suas medalhas</b><br>
-   ${[['massa','⚖️','Mestre da Massa'],['comp','📏','Rei da Régua'],['vol','🧊','Construtor de Cubos'],['prova','📝','Lista Completa'],['sim','🏆','Pronto pra Prova'],['raio','⚡','Raio (10+ no desafio)']].map(([k,e,n])=>{
-     const ok=k==='prova'?provaOk>=PROVA.length:k==='sim'?(state.sim&&state.sim.best>=7):k==='raio'?state.record>=10:state.done[k];
+   ${[['massa','⚖️','Mestre da Massa'],['comp','📏','Rei da Régua'],['vol','🧊','Construtor de Cubos'],['prova','📝','Lista Completa'],['sim','🏆','Pronto pra Prova'],['raio','⚡','Raio (10+ no desafio)'],['quadro','🔮','Mestre do Quadro (10 quadros)']].map(([k,e,n])=>{
+     const ok=k==='prova'?provaOk>=PROVA.length:k==='sim'?(state.sim&&state.sim.best>=7):k==='raio'?state.record>=10:k==='quadro'?(state.qe&&state.qe.solved>=10):state.done[k];
      return `<span class="badge ${ok?'':'locked'}"><span class="e">${e}</span>${n}</span>`}).join('')}
    <div class="stepcount" style="margin-top:8px">⭐ Ganhe pontos para a sua casa: 10 pontos acertando de primeira, 5 na segunda tentativa. A cada 150 pontos você passa de ano em Hogwarts!</div>
   </div>`;
@@ -1192,6 +1217,208 @@ function cola(){
    <li>Bolinhas numa caixa: quantas cabem numa aresta (aresta ÷ diâmetro) e depois eleva ao cubo.</li></ul>
    <h3>🎯 Na hora da prova</h3><ol><li>Leia com calma e <b>circule as unidades</b> (kg, g, m, cm…).</li><li>Se as unidades forem diferentes, <b>converta primeiro</b>.</li><li>Faça a conta e <b>confira se faz sentido</b> (baleia não pode ter 2 kg! 🐋).</li></ol>
    <p class="center noprint"><button class="btn ghost" onclick="go('home')">🏠 Voltar</button></p></div>`;
+}
+
+/* =========================================================
+   QUADRO ENCANTADO (jogo de raciocínio com medidas)
+   Cada linha e cada coluna tem que dar a mesma soma.
+   ========================================================= */
+function rng32(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const QTH={
+ 'g-kg':{e:'🧪',n:'Sala de Poções',s:'g',b:'kg',f:1000},
+ 'mL-L':{e:'🫧',n:'Caldeirões Borbulhantes',s:'mL',b:'L',f:1000},
+ 'm-km':{e:'🧹',n:'Campo de Quadribol',s:'m',b:'km',f:1000},
+ 'cm-m':{e:'📏',n:'Oficina de Varinhas',s:'cm',b:'m',f:100},
+ 'kg-t':{e:'🐉',n:'Reserva de Dragões',s:'kg',b:'t',f:1000},
+ 'mm-cm':{e:'🕷️',n:'Floresta Proibida',s:'mm',b:'cm',f:10},
+ 'mg-g':{e:'✨',n:'Pó de Fada',s:'mg',b:'g',f:1000}};
+const QLV={
+ facil:{n:'Fácil',e:'🟢',size:3,cols:false,blanks:3,decoys:1,big:.25,xp:10,th:['g-kg','mL-L','m-km','cm-m'],desc:'Complete as linhas: cada uma tem só um buraco.'},
+ medio:{n:'Médio',e:'🟡',size:3,cols:true,blanks:3,decoys:1,big:.45,xp:20,th:Object.keys(QTH),desc:'Agora as colunas também têm que somar!'},
+ dificil:{n:'Difícil',e:'🟠',size:3,cols:true,blanks:5,decoys:2,big:.5,hard:true,xp:30,th:Object.keys(QTH),desc:'Cinco buracos e peças falsas no meio.'},
+ mestre:{n:'Mestre',e:'🔴',size:4,cols:true,blanks:7,decoys:3,big:.5,hard:true,xp:50,th:Object.keys(QTH),desc:'Quadro 4 por 4. Só para grandes bruxos!'}};
+function qGen(level,num,seedStr){
+  const C=QLV[level],R=rng32(hsh(seedStr||('quadro:'+level+':'+num)));
+  const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[Math.floor(R()*a.length)];
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const tk=level==='facil'?C.th[(num-1)%C.th.length]:pk(C.th),T=QTH[tk],k=T.f===1000?10:1,n=C.size;
+  const S=k*(C.hard?(n===4?pk([200,250,300,400]):pk([120,150,200,250,300])):pk([100,200]));
+  const step=k*(level==='facil'?10:5),u=S/step,lo=Math.max(1,Math.round(u*(n===4?.12:.1))),hi=Math.floor(u*(n===4?.38:.6));
+  let g=null;
+  for(let t=0;t<20000&&!g;t++){
+    const m=[];for(let r=0;r<n;r++)m.push(new Array(n).fill(0));
+    if(!C.cols){for(let r=0;r<n;r++){let a=0;for(let c=0;c<n-1;c++){m[r][c]=ri(lo,hi)*step;a+=m[r][c]}m[r][n-1]=S-a}}
+    else{
+      for(let r=0;r<n-1;r++){let a=0;for(let c=0;c<n-1;c++){m[r][c]=ri(lo,hi)*step;a+=m[r][c]}m[r][n-1]=S-a}
+      for(let c=0;c<n;c++){let a=0;for(let r=0;r<n-1;r++)a+=m[r][c];m[n-1][c]=S-a}
+    }
+    if(m.every(r=>r.every(v=>v>=step))) g=m;
+  }
+  const vals=g.flat(),N=n*n;
+  const solvable=bl=>{const un=new Set(bl),L=[];
+    for(let r=0;r<n;r++)L.push([...Array(n)].map((_,c)=>r*n+c));
+    if(C.cols)for(let c=0;c<n;c++)L.push([...Array(n)].map((_,r)=>r*n+c));
+    for(let ch=true;ch&&un.size;){ch=false;for(const l of L){const e=l.filter(i=>un.has(i));if(e.length===1){un.delete(e[0]);ch=true}}}
+    return !un.size};
+  let blanks;
+  if(level==='facil') blanks=[...Array(n)].map((_,r)=>r*n+ri(0,n-1));
+  else if(level==='medio'){const p=sh([...Array(n).keys()]);blanks=p.map((c,r)=>r*n+c)}
+  else{do{blanks=sh([...Array(N).keys()]).slice(0,C.blanks)}while(!solvable(blanks))}
+  blanks.sort((a,b)=>a-b);
+  const units=vals.map(()=>R()<C.big?'b':'s');
+  const need=blanks.map(i=>vals[i]),dec=[];
+  for(let t=0;t<300&&dec.length<C.decoys;t++){const v=pk(need),d=pk([v+step,v-step,v+2*step,v*10,v/10,S-v]);
+    if(d>0&&Number.isInteger(d)&&d<=S*10&&!need.includes(d)&&!dec.includes(d))dec.push(d)}
+  const tiles=sh([...need,...dec]).map(v=>({v,u:R()<C.big+.1?'b':'s'}));
+  return{level,num,C,T,tk,S,step,n,cols:C.cols,vals,units,blanks,tiles};
+}
+function qeState(){
+  const q=state.qe=state.qe||{};q.seg=q.seg||{};q.next=Object.assign({facil:1,medio:1,dificil:1,mestre:1},q.next);
+  q.stars=q.stars||0;q.solved=q.solved||0;q.day=Object.assign({last:'',streak:0,done:{}},q.day);return q}
+function qDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function qDayNum(){const d=new Date();return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,1))/864e5)+1)}
+function qSegOk(){const q=qeState();return [0,1,2,3].every(i=>q.seg[i])}
+function qOpen(k){const q=qeState();return k==='facil'?true:!qSegOk()?false:k==='dificil'?q.next.medio>3:k==='mestre'?q.next.dificil>3:true}
+function qWhy(k){const q=qeState();if(!qSegOk())return '🔒 Aprenda os 4 segredos para liberar.';
+  return k==='dificil'?`🔒 Resolva 3 quadros do Médio para liberar (${Math.min(3,q.next.medio-1)} de 3).`:`🔒 Resolva 3 quadros do Difícil para liberar (${Math.min(3,q.next.dificil-1)} de 3).`}
+const QSEG=[
+ {t:'Segredo 1: só se soma o que é igual',h:'<p>Não dá para somar <b>gramas</b> com <b>quilogramas</b> direto, do mesmo jeito que não dá para somar vassouras com varinhas.</p><p>Antes de somar, troque tudo para a <b>unidade pequena</b>.</p>',
+  exT:'Exemplo: 0,5 kg + 250 g',ex:['0,5 kg × 1 000 = 500 g','500 + 250 = 750 g'],q:'Quanto é <b>0,25 kg + 500 g</b>?',o:['750 g','500,25 g','525 g','75 g'],w:'Troque primeiro: 0,25 kg = 250 g. Depois some 250 + 500.'},
+ {t:'Segredo 2: os números mágicos',h:'<p>Para trocar da unidade <b>grande</b> para a <b>pequena</b>, multiplique pelo número mágico (a vírgula anda para a direita):</p><ul><li><b>× 1 000</b>: kg ➜ g, t ➜ kg, g ➜ mg, km ➜ m, L ➜ mL</li><li><b>× 100</b>: m ➜ cm</li><li><b>× 10</b>: cm ➜ mm</li></ul>',
+  exT:'Exemplos',ex:['0,35 km × 1 000 = 350 m','1,2 m × 100 = 120 cm'],q:'Quanto é <b>0,75 L</b> em mililitros?',o:['750 mL','75 mL','7 500 mL','7,5 mL'],w:'L ➜ mL é × 1 000: a vírgula anda 3 casas para a direita.'},
+ {t:'Segredo 3: quanto falta?',h:'<p>Para achar a peça que falta numa linha: <b>some o que já tem</b> e veja <b>quanto falta</b> para chegar no total.</p><p>É uma conta de menos: <b>total − o que já tem</b>.</p>',
+  exT:'Exemplo: a linha soma 1 kg e já tem 300 g e 0,2 kg',ex:['0,2 kg × 1 000 = 200 g','300 + 200 = 500 g','Quanto falta? 1 000 − 500 = 500 g'],q:'A linha soma <b>1 kg</b>. Já tem <b>400 g</b> e <b>0,35 kg</b>. Quanto falta?',o:['250 g','600 g','650 g','25 g'],w:'0,35 kg = 350 g. Já tem 400 + 350 = 750 g. Falta 1 000 − 750.'},
+ {t:'Segredo 4: as peças usam disfarce',h:'<p>A mesma medida pode aparecer escrita de <b>dois jeitos</b>: <b>250 g</b> e <b>0,25 kg</b> são a mesma coisa!</p><p>Então a peça que você procura pode estar disfarçada na outra unidade. E cuidado com as <b>peças falsas</b>, que sobram no final.</p><p><b>Estratégia de mestre:</b> comece sempre pela linha ou coluna que tem <b>só um buraco</b>.</p>',
+  exT:'Exemplo: tirando o disfarce',ex:['250 g ÷ 1 000 = 0,25 kg','1 500 mL ÷ 1 000 = 1,5 L'],q:'Qual peça vale o mesmo que <b>500 mL</b>?',o:['0,5 L','5 L','0,05 L','50 L'],w:'mL ➜ L é ÷ 1 000: a vírgula anda 3 casas para a esquerda.'}];
+
+function quadro(arg){
+  const Q=qeState();
+  if(arg==='seg') return qSegredos();
+  if(arg&&qOpen(arg)) return qPlay(arg);
+  const lv=['facil','medio','dificil','mestre'],cur=lv.slice().reverse().find(qOpen),today=qDate(new Date()),nseg=[0,1,2,3].filter(i=>Q.seg[i]).length;
+  app.innerHTML=`<div class="card center"><div style="font-size:70px">🔮</div><h2>Quadro Encantado</h2>
+    <p><b>Cada linha e cada coluna tem que dar a mesma soma.</b><br>As peças estão misturadas em unidades diferentes (g e kg, mL e L, m e km…). Descubra quais faltam!</p>
+    <button class="btn green" style="font-size:22px" onclick="go('quadro','${cur}')">▶ Continuar: ${QLV[cur].n} nº ${Q.next[cur]}</button></div>
+   <div class="card"><h3>Jogar por nível</h3>
+    ${lv.map(k=>{const o=qOpen(k),L=QLV[k];return `<button class="qlevel ${o?'':'lock'}" ${o?`onclick="go('quadro','${k}')"`:''}><span class="e">${L.e}</span><span><b>${L.n}</b><small>${o?L.desc:qWhy(k)}</small></span><span class="r">${o?'nº '+Q.next[k]:''}</span></button>`}).join('')}
+    <button class="qlevel ${qOpen('dia')?'':'lock'}" ${qOpen('dia')?`onclick="go('quadro','dia')"`:''}><span class="e">📅</span><span><b>Desafio do dia #${qDayNum()}</b><small>${qOpen('dia')?(Q.day.done[today]?'✅ Feito hoje! Amanhã tem outro.':'Um quadro novo por dia. Não quebre a sequência!'):qWhy('dia')}</small></span><span class="r">🔥 ${Q.day.streak}</span></button>
+    <button class="qlevel" onclick="go('quadro','seg')"><span class="e">🗝️</span><span><b>Aprender os Segredos</b><small>Os 4 truques para resolver qualquer quadro e liberar os níveis.</small></span><span class="r">${nseg} de 4</span></button></div>
+   <div class="card center"><b>🧩 ${Q.solved}</b> quadros resolvidos &nbsp;•&nbsp; <b>⭐ ${Q.stars}</b> estrelas &nbsp;•&nbsp; <b>🔥 ${Q.day.streak}</b> dias seguidos no desafio
+    <p style="margin-bottom:0"><button class="btn ghost" onclick="go('home')">🏠 Início</button></p></div>`;
+}
+
+function qSegredos(){
+  const Q=qeState();
+  app.innerHTML=`<div class="card center"><div style="font-size:60px">🗝️</div><h2>Os 4 Segredos do Quadro</h2><p>Aprenda os segredos e prove que entendeu para liberar o <b>Médio</b> e o <b>Desafio do dia</b>.</p></div><div id="segs"></div>
+   <p class="center"><button class="btn" onclick="go('quadro')">⬅ Voltar ao Quadro</button></p>`;
+  const box=document.getElementById('segs');
+  QSEG.forEach((s,k)=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<h3><span class="ic">${Q.seg[k]?'✅':'🔒'}</span> ${s.t}</h3>${s.h}<div class="ex"></div><div class="box b-yellow" style="margin-top:12px"><b>🧩 Prove que aprendeu:</b> ${s.q}<div class="qbank" style="justify-content:flex-start;margin-top:10px"></div><div class="res"></div></div>`;
+    stepper(c.querySelector('.ex'),s.ex,{title:'🧮 '+s.exT,all:true});
+    const ob=c.querySelector('.qbank'),res=c.querySelector('.res');
+    shuffle(s.o).forEach(o=>{const b=document.createElement('button');b.className='qt';b.textContent=o;
+      b.onclick=()=>{
+        if(o===s.o[0]){beep(true);res.innerHTML='<div class="fb ok">✅ Isso mesmo! Segredo aprendido.</div>';c.querySelector('.ic').textContent='✅';
+          if(!Q.seg[k]){Q.seg[k]=true;addXP(5,b);
+            if(qSegOk()){confetti(100);res.innerHTML+='<div class="fb ok">🎉 <b>Você sabe os 4 segredos!</b> O nível Médio e o Desafio do dia estão liberados. <button class="btn green" onclick="go(\'quadro\')">Jogar ➡</button></div>';autoSpeak('Você sabe os quatro segredos! Novos níveis liberados.')}}
+        }else{beep(false);res.innerHTML=`<div class="fb hint">Quase! ${s.w} Tente de novo.</div>`;autoSpeak('Quase! '+s.w)}
+      };ob.appendChild(b)});
+    box.appendChild(c);
+  });
+}
+
+function qPlay(key){
+  const Q=qeState(),daily=key==='dia',level=daily?'dificil':key,today=qDate(new Date());
+  const num=daily?qDayNum():Q.next[level],P=qGen(level,num,daily?'quadro-dia:'+today:null),{T,S,n,C}=P;
+  const place={},isBlank=i=>P.blanks.includes(i);let sel=P.blanks[0],hints=0,errs=0,won=false,hl=[],shake=[];
+  const lines=[];
+  for(let r=0;r<n;r++)lines.push({name:'linha '+(r+1),cells:[...Array(n)].map((_,c)=>r*n+c)});
+  if(P.cols)for(let c=0;c<n;c++)lines.push({name:'coluna '+(c+1),cells:[...Array(n)].map((_,r)=>r*n+c)});
+  const lab=(v,u)=>(u==='b'?fmt(v/T.f)+'&nbsp;'+T.b:fmt(v)+'&nbsp;'+T.s);
+  const valAt=i=>isBlank(i)?(place[i]!=null?P.tiles[place[i]].v:null):P.vals[i];
+  const unitAt=i=>isBlank(i)?P.tiles[place[i]].u:P.units[i];
+  const lineState=L=>{const v=L.cells.map(valAt);return v.some(x=>x==null)?0:v.reduce((a,b)=>a+b,0)===S?1:-1};
+  const goal=`${fmt(S/T.f)} ${T.b}`,what=P.cols?'Cada linha e cada coluna soma':'Cada linha soma';
+  const title=daily?`📅 Desafio do dia #${num}`:`${C.e} ${C.n} nº ${num}`;
+  app.innerHTML=`<div class="card"><div class="qtop"><span>${title}</span><span>${T.e} ${T.n}</span></div>
+    <div class="qgoal">${what} <b>${goal.replace(' ','&nbsp;')}</b>${C.hard?'':`<small>Lembrete: ${goal} = ${fmt(S)} ${T.s}</small>`}</div>
+    <div class="qgrid" id="qgrid" style="--n:${n}"></div>
+    <div id="qbankbox"><div class="stepcount center">Toque num buraco e depois na peça certa. ${C.decoys>1?'Cuidado: sobram peças falsas!':'Sobra uma peça falsa!'}</div><div class="qbank" id="qbank"></div></div>
+    <div id="qmsg"></div>
+    <div class="nav"><button class="btn ghost" onclick="go('quadro')">⬅ Menu</button><button class="btn orange" id="qhint">💡 Dica</button><button class="btn ghost" id="qreset">🔄 Limpar</button></div>
+    <p class="center" style="margin-bottom:0"><button class="btn ghost" id="qdoubt" style="font-size:15px">🙋 Tenho uma dúvida</button></p></div>`;
+  const grid=document.getElementById('qgrid'),bank=document.getElementById('qbank'),msg=document.getElementById('qmsg');
+  function draw(){
+    const st=lines.map(lineState),good=i=>lines.every((L,k)=>!L.cells.includes(i)||st[k]===1);
+    let h='';
+    for(let r=0;r<n;r++){
+      for(let c=0;c<n;c++){const i=r*n+c,cls=(good(i)?' good':'')+(hl.includes(i)?' hl':'')+(shake.includes(i)?' bad':'');
+        if(!isBlank(i))h+=`<div class="qc${cls}">${lab(P.vals[i],P.units[i])}</div>`;
+        else if(place[i]==null)h+=`<button class="qc hole${i===sel?' sel':''}${cls}" data-i="${i}">?</button>`;
+        else h+=`<button class="qc put${cls}" data-i="${i}">${lab(P.tiles[place[i]].v,P.tiles[place[i]].u)}</button>`}
+      h+=`<div class="qb">${st[r]===1?'✅':st[r]===-1?'❌':''}</div>`}
+    if(P.cols){for(let c=0;c<n;c++)h+=`<div class="qb">${st[n+c]===1?'✅':st[n+c]===-1?'❌':''}</div>`;h+='<div></div>'}
+    grid.innerHTML=h;shake=[];
+    const used=Object.values(place);
+    bank.innerHTML=P.tiles.map((t,k)=>`<button class="qt${used.includes(k)?' used':''}" data-t="${k}">${lab(t.v,t.u)}</button>`).join('');
+  }
+  grid.onclick=e=>{const b=e.target.closest('[data-i]');if(!b||won)return;const i=+b.dataset.i;if(place[i]!=null)delete place[i];sel=i;hl=[];msg.innerHTML='';draw()};
+  bank.onclick=e=>{const b=e.target.closest('[data-t]');if(!b||won)return;const t=+b.dataset.t;
+    if(sel==null||place[sel]!=null)sel=P.blanks.find(i=>place[i]==null);
+    if(sel==null)return;
+    place[sel]=t;const at=sel,mine=lines.filter(L=>L.cells.includes(at)),ls=mine.map(lineState);
+    sel=P.blanks.find(i=>place[i]==null);if(sel===undefined)sel=null;hl=[];msg.innerHTML='';
+    if(ls.includes(-1)){errs++;beep(false);const bad=mine.filter((L,k)=>ls[k]===-1);shake=bad.flatMap(L=>L.cells);
+      msg.innerHTML=`<div class="fb no">❌ A <b>${bad.map(L=>L.name).join(' e a ')}</b> ficou cheia, mas não soma <b>${goal}</b>. Toque numa peça amarela para tirar e tente outra. Se precisar, peça uma 💡 Dica.</div>`}
+    else if(ls.includes(1))beep(true);
+    draw();
+    if(P.blanks.every(i=>place[i]!=null)&&lines.every(L=>lineState(L)===1))win();
+  };
+  document.getElementById('qreset').onclick=()=>{if(won)return;Object.keys(place).forEach(k=>delete place[k]);sel=P.blanks[0];hl=[];msg.innerHTML='';draw()};
+  document.getElementById('qhint').onclick=()=>{
+    if(won)return;hints++;msg.innerHTML='';hl=[];
+    const say=t=>{msg.innerHTML=`<div class="fb hint">💡 ${t}</div>`;autoSpeak(plain(t))};
+    const bad=lines.find(L=>lineState(L)===-1);
+    if(bad){hl=bad.cells;draw();return say(`A <b>${bad.name}</b> está cheia, mas não soma <b>${goal}</b>. Toque numa peça amarela dela para tirar e tente outra.`)}
+    const L=lines.find(L=>L.cells.filter(i=>valAt(i)==null).length===1&&L.cells.every(i=>valAt(i)==null||valAt(i)===P.vals[i]));
+    if(!L){const w=P.blanks.find(i=>place[i]!=null&&P.tiles[place[i]].v!==P.vals[i]);
+      if(w!=null){hl=[w];draw();return say('Tem uma peça que não está no lugar certo (a que está brilhando). Toque nela para tirar e refaça a conta.')}
+      return say('Procure uma linha ou coluna que tenha só um buraco e comece por ela.')}
+    const e=L.cells.find(i=>valAt(i)==null),kn=L.cells.filter(i=>i!==e),sum=kn.reduce((a,i)=>a+valAt(i),0),x=S-sum;
+    sel=e;hl=L.cells;draw();
+    const st=[`Olhe a <b>${L.name}</b> (está brilhando): só falta uma peça. Ela tem que somar <b>${goal}</b>, que é o mesmo que <b>${fmt(S)} ${T.s}</b>.`];
+    kn.forEach(i=>{if(unitAt(i)==='b')st.push(`Tire o disfarce: ${fmt(valAt(i)/T.f)} ${T.b} × ${fmt(T.f)} = ${fmt(valAt(i))} ${T.s}`)});
+    if(kn.length>1)st.push(`Some o que já tem: ${kn.map(i=>fmt(valAt(i))).join(' + ')} = ${fmt(sum)} ${T.s}`);
+    st.push(`Quanto falta? ${fmt(S)} − ${fmt(sum)} = <b>${fmt(x)} ${T.s}</b>`);
+    st.push(`Procure a peça que vale <b>${fmt(x)} ${T.s}</b>. Ela pode estar disfarçada de <b>${fmt(x/T.f)} ${T.b}</b>!`);
+    stepper(msg,st,{title:'💡 Dica: como achar a peça da '+L.name});
+    autoSpeak(plain(st[0]));
+  };
+  document.getElementById('qdoubt').onclick=()=>{
+    const rows=[...Array(n)].map((_,r)=>'Linha '+(r+1)+': '+[...Array(n)].map((_,c)=>{const i=r*n+c;return valAt(i)==null?'?':plain(lab(valAt(i),unitAt(i)))}).join(' | ')).join('\n');
+    askDoubt(`Oi! Sou o Enzo e estou jogando o Quadro Encantado (matemática da recuperação).\n\n${what} ${goal}.\n${rows}\nPeças: ${P.tiles.map(t=>plain(lab(t.v,t.u))).join(', ')}\n\nMe ajude a pensar passo a passo, sem dar a resposta de cara.\n\nMinha dúvida é: `)};
+  function win(){
+    won=true;const st=hints===0&&errs===0?3:hints<=1&&errs<=2?2:1,xp=C.xp+(st-1)*5;let first=true;
+    if(daily){first=!Q.day.done[today];
+      if(first){const y=new Date();y.setDate(y.getDate()-1);Q.day.streak=Q.day.last===qDate(y)?Q.day.streak+1:1;Q.day.last=today}
+      Q.day.done[today]=Math.max(Q.day.done[today]||0,st)}
+    else Q.next[level]=num+1;
+    if(first){Q.solved++;Q.stars+=st}
+    confetti(120);beep(true);
+    document.getElementById('qbankbox').style.display='none';
+    msg.innerHTML=`<div class="fb ok center"><div class="qstars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+      <div class="big">${st===3?'Perfeito! Sem dica e sem erro!':st===2?'Muito bem, quadro resolvido!':'Quadro resolvido! Você não desistiu!'}</div>
+      ${first?`<p id="qxp">+${xp} pontos para a ${houseName()}</p>`:'<p>Você já tinha feito o desafio de hoje. Valeu o treino!</p>'}
+      <details style="text-align:left"><summary><b>🧮 Ver as contas de cada linha</b></summary><ul>${lines.map(L=>`<li><b>${L.name}:</b> ${L.cells.map(i=>fmt(valAt(i))).join(' + ')} = ${fmt(S)} ${T.s}</li>`).join('')}</ul><p>E ${fmt(S)} ${T.s} = <b>${goal}</b> ✔</p></details>
+      <p style="margin-bottom:0"><button class="btn green" style="font-size:20px" id="qnext">${daily?'⬅ Voltar ao Quadro':'Próximo quadro ➡'}</button></p></div>`;
+    if(first)addXP(xp,document.getElementById('qxp'));else save();
+    document.getElementById('qnext').onclick=()=>go('quadro',daily?undefined:(qOpen(level)?level:undefined));
+    autoSpeak(pick(PRAISE));
+    msg.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  draw();
+  autoSpeak(`${what} ${goal}. Toque num buraco e escolha a peça certa.`);
 }
 
 hud();go('home');
