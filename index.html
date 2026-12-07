@@ -155,6 +155,18 @@
   .qlevel .e{font-size:28px} .qlevel small{display:block;color:var(--muted)} .qlevel .r{margin-left:auto;font-weight:800;white-space:nowrap}
   .qstars{font-size:44px;letter-spacing:6px}
   .qtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800}
+  /* aventura misturada */
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:14px 0}
+  .mcard{border:3px solid #d6c7f7;background:#fff;border-radius:14px;padding:16px 8px;font-size:20px;font-weight:800;font-family:inherit;cursor:pointer;color:var(--ink);position:relative;transition:transform .15s}
+  .mcard.on{border-color:#7c3aed;background:#f3ecff;transform:scale(1.05)}
+  .mcard.ok{background:#d9f7ea;border-color:var(--green);cursor:default}
+  .mcard.bad{animation:shake .45s}
+  .mcard .n{position:absolute;top:-11px;left:-11px;background:var(--green);color:#fff;border-radius:999px;width:28px;height:28px;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .scale{margin:26px auto 6px;max-width:440px;text-align:center}
+  .beam{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:8px solid #7b5b2e;border-radius:4px;transition:transform .5s;transform-origin:50% 100%;padding:0 4px}
+  .pan{width:45%;min-height:70px;background:#fff7d6;border:3px solid #d4a017;border-radius:12px 12px 24px 24px;padding:6px;font-weight:800;font-size:17px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+  .pan span{background:#6d28d9;color:#fff;border-radius:8px;padding:2px 7px;font-size:14px;white-space:nowrap}
+  .foot{font-size:34px;line-height:.8;color:#7b5b2e}
   @media print{header,.noprint{display:none!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
@@ -953,7 +965,7 @@ function go(screen,arg){
   if(cleanup){cleanup();cleanup=null}
   stopSpeak();
   window.scrollTo(0,0);
-  ({home,lesson,prova,desafio,simulado,cola,treino,quadro}[screen]||home)(arg);
+  ({home,lesson,prova,desafio,simulado,cola,treino,quadro,aventura}[screen]||home)(arg);
 }
 
 function home(){
@@ -981,6 +993,8 @@ function home(){
   <div class="grid">
    <button class="mission" style="background:linear-gradient(135deg,#2b1055,#7c3aed);outline:4px solid #ffd76a" onclick="go('quadro')">
      <span class="done">🆕</span><div class="emo">🔮</div><b>Quadro Encantado</b><span>Jogo de raciocínio: faça cada linha e coluna dar a mesma soma. Tem níveis, segredos e desafio do dia! (${(state.qe&&state.qe.solved)||0} resolvidos)</span></button>
+   <button class="mission" style="background:linear-gradient(135deg,#0f766e,#7c3aed);outline:4px solid #ffd76a" onclick="go('aventura')">
+     <span class="done">🆕</span><div class="emo">🗺️</div><b>Aventura Misturada</b><span>8 etapas, cada uma de um jeito: exercícios de prova, pares, fila, balança e mais (${(state.adv&&state.adv.n)||0} completas)</span></button>
    ${keys.map((k,i)=>`<button class="mission" style="background:${LESSONS[k].color}" onclick="go('lesson','${k}')">
      ${state.done[k]?'<span class="done">✅</span>':''}<div class="emo">${LESSONS[k].emoji}</div><b>${LESSONS[k].title}</b><span>${LESSONS[k].desc}</span></button>`).join('')}
    <button class="mission" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="go('prova')">
@@ -1419,6 +1433,132 @@ function qPlay(key){
   }
   draw();
   autoSpeak(`${what} ${goal}. Toque num buraco e escolha a peça certa.`);
+}
+
+/* =========================================================
+   AVENTURA MISTURADA: exercícios de prova + jogos diferentes
+   ========================================================= */
+function mTheme(){return QTH[pick(Object.keys(QTH))]}
+function mLab(v,u,T){return u==='b'?fmt(v/T.f)+'&nbsp;'+T.b:fmt(v)+'&nbsp;'+T.s}
+/* k medidas diferentes (na unidade pequena), com pegadinhas de vírgula: 250 e 2 500, por exemplo */
+function mVals(T,k){
+  const out=[];
+  for(const d of shuffle([25,35,45,75,12,15,8,6,18,32,55,65,9,4]))for(const m of shuffle([1,10])){
+    const v=d*m*T.f/100;if(Number.isInteger(v)&&!out.includes(v)&&out.length<k)out.push(v)}
+  return shuffle(out);
+}
+function mComparar(){
+  const T=mTheme(),[x,y]=mVals(T,2),a=x,b=Math.random()<.3?x:y,sf=Math.random()<.5;
+  const ua=sf?'s':'b',ub=sf?'b':'s',A=plain(mLab(a,ua,T)),B=plain(mLab(b,ub,T)),big=sf?b:a,o=[A+' é maior','São iguais',B+' é maior'],ans=a>b?0:a===b?1:2;
+  return{type:'mc',q:`🥊 Compare as duas medidas: <b>${A}</b> e <b>${B}</b>. Qual é a maior?`,options:o,answer:ans,
+    rule:'Para comparar, coloque as duas na mesma unidade.',hint:`Tire o disfarce de ${sf?B:A}: multiplique por ${fmt(T.f)} para passar para ${T.s}.`,
+    explain:`${fmt(big/T.f)} ${T.b} × ${fmt(T.f)} = ${fmt(big)} ${T.s}<br>Agora compare na mesma unidade: ${fmt(a)} ${T.s} ${a>b?'é maior que':a===b?'é igual a':'é menor que'} ${fmt(b)} ${T.s}<br>Resposta: <b>${o[ans]}</b>`};
+}
+function mLinha(){
+  const T=mTheme(),S=(T.f===1000?10:1)*pick([100,200]),st=S/20;let a,b;
+  do{a=RI(2,9)*st;b=RI(2,9)*st}while(a+b>S-st);
+  const x=S-a-b,ua=pick(['s','b']),ub=ua==='s'?'b':'s',ux=pick(['s','b']),right=plain(mLab(x,ux,T)),ws=[];
+  for(const w of shuffle([x+st,S-a,S-b,x*10,x+2*st,a+b])){const l=plain(mLab(w,pick(['s','b']),T));if(w>0&&w!==x&&!ws.includes(l)&&l!==right&&ws.length<3)ws.push(l)}
+  const o=shuffle([right,...ws]),bigs=[[a,ua],[b,ub]].filter(p=>p[1]==='b');
+  return{type:'mc',q:`🔮 Esta linha encantada tem que somar <b>${fmt(S/T.f)} ${T.b}</b>:<br><span class="chain" style="justify-content:flex-start"><span class="val">${mLab(a,ua,T)}</span><span class="val">${mLab(b,ub,T)}</span><span class="val final">?</span></span>Qual peça falta?`,options:o,answer:o.indexOf(right),
+    rule:'Mesma unidade primeiro. Depois: total − o que já tem.',hint:`${fmt(S/T.f)} ${T.b} = ${fmt(S)} ${T.s}. Passe as duas peças para ${T.s}, some e veja quanto falta.`,
+    explain:bigs.map(p=>`${fmt(p[0]/T.f)} ${T.b} × ${fmt(T.f)} = ${fmt(p[0])} ${T.s}`).concat([`Some o que já tem: ${fmt(a)} + ${fmt(b)} = ${fmt(a+b)} ${T.s}`,`Quanto falta? ${fmt(S)} − ${fmt(a+b)} = ${fmt(x)} ${T.s}`,`Resposta: <b>${right}</b>`]).join('<br>')};
+}
+function mEnd(res,clean,html,done){
+  res.innerHTML=`<div class="fb ok">🎉 <b>${pick(PRAISE)}</b>${html||''}</div>`;
+  addXP(clean?10:5,res);if(clean)confetti(40);beep(true);autoSpeak('Muito bem!');done(true,clean);
+}
+function mShake(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}
+const MINI={
+ pares(box,done){
+  const T=mTheme(),vs=mVals(T,4),cards=shuffle(vs.flatMap(v=>[{v,u:'s'},{v,u:'b'}]));let errs=0,first=null,left=vs.length;
+  box.innerHTML=`<p><b>🃏 Pares Disfarçados:</b> cada medida aparece escrita de dois jeitos. Toque nas duas cartas que valem <b>a mesma coisa</b>.</p><div class="box b-yellow">📜 Lembrete: 1 ${T.b} = ${fmt(T.f)} ${T.s}</div><div class="mgrid"></div><div class="res"></div>`;
+  const g=box.querySelector('.mgrid'),res=box.querySelector('.res');
+  cards.forEach(c=>{const b=document.createElement('button');b.className='mcard';b.innerHTML=mLab(c.v,c.u,T);c.el=b;
+    b.onclick=()=>{
+      if(b.classList.contains('ok'))return;
+      if(first===c){b.classList.remove('on');first=null;return}
+      if(!first){first=c;b.classList.add('on');return}
+      const a=first;first=null;a.el.classList.remove('on');
+      if(a.v===c.v&&a.u!==c.u){[a,c].forEach(x=>x.el.classList.add('ok'));beep(true);left--;
+        res.innerHTML=`<div class="fb ok">✅ Par certo! ${fmt(c.v/T.f)} ${T.b} × ${fmt(T.f)} = ${fmt(c.v)} ${T.s}</div>`;
+        if(!left)mEnd(res,!errs,'<br>Você achou todos os pares!',done)}
+      else{errs++;beep(false);mShake(a.el);mShake(c.el);const big=a.u==='b'?a:c.u==='b'?c:null;
+        res.innerHTML=`<div class="fb hint">Essas duas não são iguais. ${big&&a.u!==c.u?`Tire o disfarce: ${fmt(big.v/T.f)} ${T.b} × ${fmt(T.f)} = <b>${fmt(big.v)} ${T.s}</b>.`:'Procure uma carta em '+T.s+' e outra em '+T.b+'.'}</div>`}
+    };g.appendChild(b)});
+ },
+ ordenar(box,done){
+  const T=mTheme(),vs=mVals(T,4),order=vs.slice().sort((a,b)=>a-b),us=shuffle(['s','b','s','b']);let errs=0,pos=0;
+  box.innerHTML=`<p><b>📶 Fila das Medidas:</b> toque nas cartas da <b>menor</b> para a <b>maior</b>.</p><div class="box b-yellow">📜 Lembrete: 1 ${T.b} = ${fmt(T.f)} ${T.s}</div><div class="mgrid"></div><div class="res"></div>`;
+  const g=box.querySelector('.mgrid'),res=box.querySelector('.res');
+  vs.forEach((v,k)=>{const b=document.createElement('button');b.className='mcard';b.innerHTML=mLab(v,us[k],T);
+    b.onclick=()=>{
+      if(b.classList.contains('ok'))return;
+      if(v===order[pos]){pos++;b.classList.add('ok');b.insertAdjacentHTML('beforeend',`<span class="n">${pos}</span>`);beep(true);res.innerHTML='';
+        if(pos===order.length)mEnd(res,!errs,`<br>Tudo em ${T.s}: ${order.map(x=>fmt(x)).join(' &lt; ')}`,done)}
+      else{errs++;beep(false);mShake(b);
+        res.innerHTML=`<div class="fb hint">Ainda tem uma menor que essa! Dica: passe todas para <b>${T.s}</b> (as que estão em ${T.b}: × ${fmt(T.f)}) e compare os números.</div>`}
+    };g.appendChild(b)});
+ },
+ balanca(box,done){
+  const T=mTheme(),st=T.f===1000?50:5,vs=[];while(vs.length<6){const v=RI(1,18)*st;if(!vs.includes(v))vs.push(v)}
+  const target=vs[0]+vs[1]+vs[2],tl=mLab(target,'b',T),tiles=shuffle(vs).map(v=>({v,u:pick(['s','b']),on:false}));let errs=0,over=false,won=false;
+  box.innerHTML=`<p><b>⚖️ Balança Mágica:</b> coloque peças no prato da direita até equilibrar com <b>${tl}</b>. Toque numa peça para colocar ou tirar.</p>
+    <div class="scale"><div class="beam"><div class="pan">🎯 ${tl}</div><div class="pan r"></div></div><div class="foot">▲</div></div>
+    <div class="center st" style="font-weight:800;min-height:28px"></div><div class="mgrid"></div>
+    <p class="center"><button class="btn orange hb" style="font-size:16px">💡 Dica</button></p><div class="res"></div>`;
+  const g=box.querySelector('.mgrid'),res=box.querySelector('.res'),pan=box.querySelector('.pan.r'),beam=box.querySelector('.beam'),stt=box.querySelector('.st');
+  function draw(){
+    const on=tiles.filter(t=>t.on),sum=on.reduce((a,t)=>a+t.v,0);
+    pan.innerHTML=on.map(t=>`<span>${mLab(t.v,t.u,T)}</span>`).join('')||'<small style="opacity:.5">vazio</small>';
+    beam.style.transform=`rotate(${sum<target?-5:sum>target?5:0}deg)`;
+    stt.textContent=!on.length?'':sum<target?'⬅ Ainda está leve: falta peso no prato da direita.':sum>target?'Passou! Ficou pesado demais: tire alguma peça. ➡':'⚖️ Equilibrou!';
+    tiles.forEach(t=>t.el.classList.toggle('on',t.on));
+    return sum;
+  }
+  tiles.forEach(t=>{const b=document.createElement('button');b.className='mcard';b.innerHTML=mLab(t.v,t.u,T);t.el=b;
+    b.onclick=()=>{if(won)return;t.on=!t.on;const sum=draw();
+      if(sum>target){if(!over){errs++;over=true;beep(false)}}else over=false;
+      if(sum===target){won=true;const on=tiles.filter(x=>x.on);
+        mEnd(res,!errs,`<br>${on.map(x=>fmt(x.v)).join(' + ')} = ${fmt(target)} ${T.s} = <b>${tl}</b>`,done)}};
+    g.appendChild(b)});
+  box.querySelector('.hb').onclick=()=>{if(won)return;errs++;
+    res.innerHTML=`<div class="fb hint">💡 O alvo <b>${tl}</b> é o mesmo que <b>${fmt(target)} ${T.s}</b>. As peças sem disfarce: ${tiles.map(t=>`${mLab(t.v,t.u,T)} = ${fmt(t.v)} ${T.s}`).join(' • ')}. Agora procure peças que somam ${fmt(target)}.</div>`};
+  draw();
+ }};
+function aventura(){
+  const A=state.adv=state.adv||{n:0,best:0};
+  const NAMES={classic:'📜 Exercício de prova',pares:'🃏 Pares Disfarçados',ordenar:'📶 Fila das Medidas',balanca:'⚖️ Balança Mágica',comparar:'🥊 Quem é maior?',linha:'🔮 Linha Encantada'};
+  let seq,i=0,hits=0;
+  app.innerHTML=`<div class="card center"><div style="font-size:70px">🗺️</div><h2>Aventura Misturada</h2>
+    <p>São <b>8 etapas</b>, cada uma de um jeito: exercícios como os da prova, pares, fila, balança, comparação e linha encantada. Nunca vem igual!</p>
+    <p class="stepcount">Aventuras completas: <b>${A.n}</b> &nbsp;•&nbsp; Melhor resultado: <b>${A.best} de 8</b></p>
+    <button class="btn green" id="go" style="font-size:22px">▶ Começar aventura</button>
+    <p style="margin-bottom:0"><button class="btn ghost" onclick="go('home')">🏠 Início</button></p></div>`;
+  document.getElementById('go').onclick=()=>{
+    do{seq=shuffle(['classic','classic','classic','pares','ordenar','balanca','comparar','linha'])}while(seq.some((t,k)=>k&&t===seq[k-1]));
+    round();
+  };
+  function round(){
+    const t=seq[i];
+    app.innerHTML=`<div class="card"><div class="qtop"><span>🗺️ Etapa ${i+1} de ${seq.length}</span><span>${NAMES[t]}</span></div>
+      <div class="bar" style="margin:8px 0 16px"><div style="width:${i/seq.length*100}%"></div></div><div id="mbox"></div>
+      <div class="nav"><button class="btn ghost" onclick="go('home')">🏠 Sair</button><button class="btn" id="mnext" disabled>${i===seq.length-1?'Ver resultado 🎯':'Próxima etapa ➡'}</button></div></div>`;
+    const box=document.getElementById('mbox'),next=document.getElementById('mnext');let counted=false;
+    const done=(ok,clean)=>{if(counted)return;counted=true;if(ok&&clean)hits++;next.disabled=false};
+    if(MINI[t]){MINI[t](box,done);autoSpeak(plain(box.querySelector('p').innerHTML))}
+    else{const q=t==='classic'?bankQ('mix'):t==='comparar'?mComparar():mLinha();q.tag=NAMES[t];
+      renderQuestion(box,q,{onDone:(ok,tries)=>done(ok,tries===1)});autoSpeak(questionSpeech(q))}
+    next.onclick=()=>{i++;if(i<seq.length){round();window.scrollTo(0,0)}else finish()};
+  }
+  function finish(){
+    A.n++;A.best=Math.max(A.best,hits);const st=hits>=7?3:hits>=5?2:1;state.xp+=hits*2;save();confetti(st*40);beep(true);
+    app.innerHTML=`<div class="card center"><div class="qstars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>Aventura completa!</h2>
+      <p class="big">${hits} de ${seq.length} etapas de primeira</p><p>+${hits*2} pontos de bônus para a ${houseName()}</p>
+      <p>${hits>=7?'Incrível! Você está voando! 🧹':hits>=5?'Muito bem! Cada aventura deixa você mais forte. 💪':'Boa! O importante é que você chegou até o fim. Vamos de novo? 🦉'}</p>
+      <button class="btn green" style="font-size:20px" onclick="go('aventura')">🔁 Outra aventura</button> <button class="btn ghost" onclick="go('home')">🏠 Início</button></div>`;
+    autoSpeak('Aventura completa!');
+  }
 }
 
 hud();go('home');
